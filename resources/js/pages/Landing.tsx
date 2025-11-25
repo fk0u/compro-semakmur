@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { Head } from "@inertiajs/react";
+import { Head, useForm, usePage } from "@inertiajs/react";
 import { Button, Card } from "flowbite-react";
 import { motion, AnimatePresence, useInView, animate } from "framer-motion";
 import type { Variants } from "framer-motion";
@@ -8,6 +8,8 @@ import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import VideoCard from "../components/VideoCard";
 import "./../i18n";
+
+declare var route: any;
 
 const fadeUp: Variants = {
   hidden: { opacity: 0, y: 30 },
@@ -128,8 +130,6 @@ const Landing: React.FC = () => {
     return saved === "dark" ? "dark" : "light";
   });
 
-
-
   useEffect(() => {
     if (typeof document === "undefined") return;
     const root = document.documentElement;
@@ -145,7 +145,24 @@ const Landing: React.FC = () => {
     setTheme((prev) => (prev === "light" ? "dark" : "light"));
   };
 
+  const { props } = usePage();
+  const { flash } = props as any;
 
+  // Contact Form
+  const { data, setData, post, processing, errors, reset, wasSuccessful } = useForm({
+    name: "",
+    email: "",
+    brand: "",
+    message: "",
+  });
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    post("/contact", {
+      onSuccess: () => reset(),
+      preserveScroll: true,
+    });
+  };
 
   return (
     <div className="min-h-screen flex flex-col bg-slate-50 dark:bg-slate-900 transition-colors font-sans overflow-x-hidden scroll-smooth">
@@ -276,6 +293,7 @@ const Landing: React.FC = () => {
           </motion.div>
         </div>
       </section>
+
       {/* STATS SECTION */}
       <section className="bg-blue-600 dark:bg-blue-900 py-12 relative overflow-hidden">
         <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-10"></div>
@@ -369,6 +387,7 @@ const Landing: React.FC = () => {
           </motion.div>
         </div>
       </section>
+
       {/* SERVICES SECTION */}
       <section id="services" className="bg-slate-50 dark:bg-slate-900 py-24 lg:py-32 relative">
         <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-[0.03] dark:opacity-[0.05]"></div>
@@ -496,7 +515,7 @@ const Landing: React.FC = () => {
         </div>
       </section>
 
-      {/* Sectionnya Youtube */}
+      {/* YOUTUBE SECTION */}
       <section className="bg-white dark:bg-slate-950 py-24 lg:py-32 overflow-hidden">
         <div className="container mx-auto px-4 md:px-6">
           <div className="text-center max-w-3xl mx-auto space-y-6 mb-16">
@@ -658,6 +677,7 @@ const Landing: React.FC = () => {
           </div>
         </div>
       </section>
+
       {/* WHY CHOOSE SECTION */}
       <section className="bg-slate-50 dark:bg-slate-900 py-24 lg:py-32">
         <div className="container mx-auto px-4 md:px-6">
@@ -727,26 +747,60 @@ const Landing: React.FC = () => {
             </div>
 
             <div className="bg-slate-50 dark:bg-slate-900 p-8 rounded-[2rem] border border-slate-100 dark:border-slate-800 shadow-xl">
-              <form className="space-y-6">
+              {flash?.success && (
+                <div className="mb-6 p-4 bg-green-100 text-green-700 rounded-xl border border-green-200">
+                  {flash.success}
+                </div>
+              )}
+              <form onSubmit={handleSubmit} className="space-y-6">
                 <div className="grid md:grid-cols-2 gap-6">
                   <div className="space-y-2">
                     <label className="text-sm font-medium text-slate-700 dark:text-slate-300">{t("contact.form.name")}</label>
-                    <input type="text" className="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 focus:ring-2 focus:ring-blue-500 outline-none transition-all" />
+                    <input
+                      type="text"
+                      className="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 focus:ring-2 focus:ring-blue-500 outline-none transition-all"
+                      value={data.name}
+                      onChange={e => setData('name', e.target.value)}
+                    />
+                    {errors.name && <div className="text-red-500 text-sm">{errors.name}</div>}
                   </div>
                   <div className="space-y-2">
                     <label className="text-sm font-medium text-slate-700 dark:text-slate-300">{t("contact.form.email")}</label>
-                    <input type="email" className="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 focus:ring-2 focus:ring-blue-500 outline-none transition-all" />
+                    <input
+                      type="email"
+                      className="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 focus:ring-2 focus:ring-blue-500 outline-none transition-all"
+                      value={data.email}
+                      onChange={e => setData('email', e.target.value)}
+                    />
+                    {errors.email && <div className="text-red-500 text-sm">{errors.email}</div>}
                   </div>
                 </div>
                 <div className="space-y-2">
                   <label className="text-sm font-medium text-slate-700 dark:text-slate-300">{t("contact.form.brand")}</label>
-                  <input type="text" className="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 focus:ring-2 focus:ring-blue-500 outline-none transition-all" />
+                  <input
+                    type="text"
+                    className="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 focus:ring-2 focus:ring-blue-500 outline-none transition-all"
+                    value={data.brand}
+                    onChange={e => setData('brand', e.target.value)}
+                  />
                 </div>
                 <div className="space-y-2">
                   <label className="text-sm font-medium text-slate-700 dark:text-slate-300">{t("contact.form.message")}</label>
-                  <textarea rows={4} placeholder={t("contact.form.message_placeholder")} className="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 focus:ring-2 focus:ring-blue-500 outline-none transition-all"></textarea>
+                  <textarea
+                    rows={4}
+                    placeholder={t("contact.form.message_placeholder")}
+                    className="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 focus:ring-2 focus:ring-blue-500 outline-none transition-all"
+                    value={data.message}
+                    onChange={e => setData('message', e.target.value)}
+                  ></textarea>
+                  {errors.message && <div className="text-red-500 text-sm">{errors.message}</div>}
                 </div>
-                <Button size="xl" className="w-full rounded-xl bg-blue-600 hover:bg-blue-700 shadow-lg shadow-blue-500/20">
+                <Button
+                  type="submit"
+                  size="xl"
+                  className="w-full rounded-xl bg-blue-600 hover:bg-blue-700 shadow-lg shadow-blue-500/20"
+                  disabled={processing}
+                >
                   {t("contact.form.submit")}
                 </Button>
               </form>
@@ -755,7 +809,6 @@ const Landing: React.FC = () => {
         </div>
       </section>
 
-      {/* NEWSLETTER SECTION */}
       {/* NEWSLETTER SECTION */}
       <section className="py-24 lg:py-32 relative overflow-hidden">
         <div className="absolute inset-0 bg-slate-50 dark:bg-slate-950"></div>
