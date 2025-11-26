@@ -8,7 +8,12 @@ use Laravel\Fortify\Features;
 
 Route::get('/', App\Http\Controllers\Web\LandingController::class)->name('landing');
 Route::get('/tentang-kami', fn () => Inertia::render('About'))->name('about');
-Route::get('/artikel', App\Http\Controllers\Web\ArticleController::class)->name('articles');
+
+// Articles routes
+Route::get('/articles', [App\Http\Controllers\ArticleController::class, 'index'])->name('articles.index');
+Route::get('/articles/{slug}', [App\Http\Controllers\ArticleController::class, 'show'])->name('articles.show');
+Route::get('/api/articles/search', [App\Http\Controllers\ArticleController::class, 'search'])->name('articles.search');
+
 Route::get('/layanan', fn () => Inertia::render('Services'))->name('services');
 Route::get('/faq', fn () => Inertia::render('Faq'))->name('faq');
 Route::post('/contact', [App\Http\Controllers\Web\ContactController::class, 'store'])->name('contact.store');

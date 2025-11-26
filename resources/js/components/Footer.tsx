@@ -1,5 +1,7 @@
 import React from "react";
+import { Link } from "@inertiajs/react";
 import { useTranslation } from "react-i18next";
+import { MapPin, Mail, Phone } from "lucide-react";
 
 const Footer: React.FC = () => {
     const { t } = useTranslation();
@@ -8,6 +10,7 @@ const Footer: React.FC = () => {
         <footer className="bg-slate-900 text-white pt-20 pb-10 border-t border-slate-800">
             <div className="container mx-auto px-4 md:px-6">
                 <div className="grid md:grid-cols-4 gap-12 mb-16">
+                    {/* Logo & Description */}
                     <div className="col-span-1 md:col-span-1 space-y-6">
                         <img
                             src="/images/semakmur/logo/logoType.png"
@@ -19,39 +22,45 @@ const Footer: React.FC = () => {
                         </p>
                     </div>
 
+                    {/* Layanan */}
                     <div>
-                        <h4 className="font-bold text-lg mb-6">{t("footer.links.title")}</h4>
+                        <h4 className="font-bold text-lg mb-6">Layanan</h4>
                         <ul className="space-y-4 text-sm text-slate-400">
-                            <li><a href="/#about" className="hover:text-white transition-colors">{t("nav.about")}</a></li>
-                            <li><a href="/#services" className="hover:text-white transition-colors">{t("nav.services")}</a></li>
-                            <li><a href="/#faq" className="hover:text-white transition-colors">{t("nav.faq")}</a></li>
-                            <li><a href="/#contact" className="hover:text-white transition-colors">{t("nav.contact")}</a></li>
+                            <li><a href="/#about" className="hover:text-white transition-colors">Fitur Platform</a></li>
+                            <li><a href="/#packages" className="hover:text-white transition-colors">Paket Ekspor</a></li>
+                            <li><a href="/#how-it-works" className="hover:text-white transition-colors">Cara Bergabung</a></li>
+                            <li><a href="/#process" className="hover:text-white transition-colors">Proses Pendampingan</a></li>
+                            <li><a href="/#faq" className="hover:text-white transition-colors">FAQ</a></li>
+                            <li><Link href="/articles" className="hover:text-white transition-colors">{t("nav.articles")}</Link></li>
+                        </ul>
+                    </div>
+
+                    {/* Perusahaan */}
+                    <div>
+                        <h4 className="font-bold text-lg mb-6">Perusahaan</h4>
+                        <ul className="space-y-4 text-sm text-slate-400">
+                            <li><a href="/#about" className="hover:text-white transition-colors">Tentang Kami</a></li>
+                            <li><a href="/#contact" className="hover:text-white transition-colors">Hubungi Kami</a></li>
+                            <li><a href="#" className="hover:text-white transition-colors">Syarat & Ketentuan</a></li>
+                            <li><a href="#" className="hover:text-white transition-colors">Kebijakan Privasi</a></li>
+                            <li><a href="#" className="hover:text-white transition-colors">Kemitraan</a></li>
                         </ul>
                     </div>
 
                     <div>
-                        <h4 className="font-bold text-lg mb-6">{t("footer.legal_links.title")}</h4>
-                        <ul className="space-y-4 text-sm text-slate-400">
-                            <li><a href="#" className="hover:text-white transition-colors">{t("footer.legal_links.privacy")}</a></li>
-                            <li><a href="#" className="hover:text-white transition-colors">{t("footer.legal_links.terms")}</a></li>
-                            <li><a href="#" className="hover:text-white transition-colors">{t("footer.legal_links.cookie")}</a></li>
-                        </ul>
-                    </div>
-
-                    <div>
-                        <h4 className="font-bold text-lg mb-6">{t("footer.contact.title")}</h4>
+                        <h4 className="font-bold text-lg mb-6">Kontak</h4>
                         <ul className="space-y-4 text-sm text-slate-400">
                             <li className="flex items-start gap-3">
-                                <span className="mt-1">📍</span>
-                                <span>Jakarta, Indonesia</span>
+                                <MapPin className="w-5 h-5 mt-0.5 flex-shrink-0" />
+                                <span>Tanjung Priok<br />Jakarta Utara, Indonesia</span>
                             </li>
                             <li className="flex items-center gap-3">
-                                <span>📧</span>
-                                <span>hello@semakmur.com</span>
+                                <Mail className="w-5 h-5 flex-shrink-0" />
+                                <a href="mailto:semakmurindonesia@gmail.com" className="hover:text-white transition-colors">semakmurindonesia@gmail.com</a>
                             </li>
                             <li className="flex items-center gap-3">
-                                <span>📞</span>
-                                <span>+62 822-5000-67</span>
+                                <Phone className="w-5 h-5 flex-shrink-0" />
+                                <a href="tel:+6282250067" className="hover:text-white transition-colors">+62 822-5000-67</a>
                             </li>
                         </ul>
                     </div>

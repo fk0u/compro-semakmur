@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { Button } from "flowbite-react";
+import { Link } from "@inertiajs/react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useTranslation } from "react-i18next";
 import ThemeToggle from "./ThemeToggle";
@@ -42,13 +43,13 @@ const Navbar: React.FC<NavbarProps> = ({ theme, toggleTheme }) => {
                                 <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-blue-600 transition-all group-hover:w-full"></span>
                             </a>
                         ))}
-                        <a
-                            href="/artikel"
+                        <Link
+                            href="/articles"
                             className="text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors relative group"
                         >
-                            Artikel
+                            {t("nav.articles")}
                             <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-blue-600 transition-all group-hover:w-full"></span>
-                        </a>
+                        </Link>
                     </nav>
 
                     {/* Language Switcher */}
@@ -58,8 +59,12 @@ const Navbar: React.FC<NavbarProps> = ({ theme, toggleTheme }) => {
 
                     <div className="flex items-center gap-4 pl-4 border-l border-slate-200 dark:border-slate-700">
                         <ThemeToggle theme={theme} toggleTheme={toggleTheme} />
-                        <Button size="sm" className="rounded-full px-6 bg-blue-600 hover:bg-blue-700 shadow-lg shadow-blue-500/30 hover:shadow-blue-500/50 transition-all transform hover:-translate-y-0.5">
-                            Login
+                        <Button
+                            size="sm"
+                            className="rounded-full px-6 bg-blue-600 hover:bg-blue-700 transition-all transform hover:-translate-y-0.5"
+                            href="https://semakmur.com/"
+                        >
+                            Buka Semakmur
                         </Button>
                     </div>
                 </div>
@@ -108,13 +113,13 @@ const Navbar: React.FC<NavbarProps> = ({ theme, toggleTheme }) => {
                                     {t(`nav.${item}`)}
                                 </a>
                             ))}
-                            <a
-                                href="/artikel"
+                            <Link
+                                href="/articles"
                                 onClick={() => setIsMobileMenuOpen(false)}
                                 className="text-slate-900 dark:text-slate-100 py-2 border-b border-slate-100 dark:border-slate-800"
                             >
                                 {t("nav.articles")}
-                            </a>
+                            </Link>
                         </nav>
 
                         <div className="flex flex-col gap-6 items-center mt-4">
@@ -142,7 +147,7 @@ const Navbar: React.FC<NavbarProps> = ({ theme, toggleTheme }) => {
                         <Button
                             size="lg"
                             color="blue"
-                            className="rounded-xl w-full shadow-lg shadow-blue-500/20 mt-4"
+                            className="rounded-xl w-full mt-4"
                             href="/#contact"
                             onClick={() => setIsMobileMenuOpen(false)}
                         >

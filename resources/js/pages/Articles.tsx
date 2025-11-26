@@ -1,33 +1,82 @@
 import React, { useState, useEffect } from "react";
-import { motion } from "framer-motion";
+import { Head, router } from "@inertiajs/react";
+import { motion, AnimatePresence } from "framer-motion";
+import { useTranslation } from "react-i18next";
+import { Search, SlidersHorizontal, X, ChevronLeft, ChevronRight, Filter } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import { Button } from "flowbite-react";
-import { useTranslation } from "react-i18next";
-import { Head } from "@inertiajs/react";
+import ArticleCard from "@/components/ArticleCard";
+import ArticleCardSkeleton from "@/components/ArticleCardSkeleton";
+import "../i18n";
 
 interface Article {
-    id: number;
-    title: string;
+    id: string | number;
     slug: string;
+    title: string;
     excerpt: string;
-    category: string;
+    content: string;
     image: string;
-    published_at: string;
+    date: string;
+    author?: string;
+    category: string;
+    source: "semakmur" | "dppgpei";
+    reading_time: number;
+}
+
+interface Pagination {
+    current_page: number;
+    per_page: number;
+    total: number;
+    last_page: number;
+    from: number;
+    to: number;
+}
+
+interface Filters {
+    source: string;
+    category?: string;
+    search?: string;
+    date_from?: string;
+    date_to?: string;
 }
 
 interface ArticlesProps {
     articles: Article[];
+    categories: string[];
+    filters: Filters;
+    sortBy: string;
+    pagination: Pagination;
 }
 
-const Articles: React.FC<ArticlesProps> = ({ articles }) => {
-    const { t, i18n } = useTranslation();
+const Articles: React.FC<ArticlesProps> = ({
+    articles = [],
+    categories = [],
+    filters,
+    sortBy,
+    pagination,
+}) => {
+    const { t } = useTranslation();
     const [theme, setTheme] = useState<"light" | "dark">(() => {
         if (typeof window !== "undefined") {
-            return localStorage.getItem("theme") as "light" | "dark" || "light";
+            return (localStorage.getItem("theme") as "light" | "dark") || "light";
         }
         return "light";
     });
+
+    const [searchQuery, setSearchQuery] = useState(filters.search || "");
+    const [selectedCategory, setSelectedCategory] = useState(filters.category || "all");
+    const [selectedSource, setSelectedSource] = useState(filters.source || "all");
+    const [selectedSort, setSelectedSort] = useState(sortBy || "newest");
+    const [isLoading, setIsLoading] = useState(false);
+    const [isScrolled, setIsScrolled] = useState(false);
+
+    useEffect(() => {
+        const handleScroll = () => {
+            setIsScrolled(window.scrollY > 50);
+        };
+        window.addEventListener("scroll", handleScroll);
+        return () => window.removeEventListener("scroll", handleScroll);
+    }, []);
 
     useEffect(() => {
         if (theme === "dark") {
@@ -42,88 +91,318 @@ const Articles: React.FC<ArticlesProps> = ({ articles }) => {
         setTheme((prev) => (prev === "light" ? "dark" : "light"));
     };
 
+    // Debounced search
+    useEffect(() => {
+        const timer = setTimeout(() => {
+            if (searchQuery !== filters.search) {
+                applyFilters({ search: searchQuery });
+            }
+        }, 500);
+
+        return () => clearTimeout(timer);
+    }, [searchQuery]);
+
+    const applyFilters = (newFilters: Partial<Filters> = {}) => {
+        setIsLoading(true);
+        router.get(
+            "/articles",
+            {
+                source: selectedSource,
+                category: selectedCategory !== "all" ? selectedCategory : undefined,
+                search: searchQuery,
+                sort: selectedSort,
+                ...newFilters,
+            },
+            {
+                preserveState: true,
+                preserveScroll: true,
+                onFinish: () => setIsLoading(false),
+            }
+        );
+    };
+
+    const clearFilters = () => {
+        setSearchQuery("");
+        setSelectedCategory("all");
+        setSelectedSource("all");
+        setSelectedSort("newest");
+        setIsLoading(true);
+        router.get("/articles", {}, {
+            onFinish: () => setIsLoading(false),
+        });
+    };
+
+    const goToPage = (page: number) => {
+        setIsLoading(true);
+        router.get(
+            "/articles",
+            {
+                page,
+                source: selectedSource,
+                category: selectedCategory !== "all" ? selectedCategory : undefined,
+                search: searchQuery,
+                sort: selectedSort,
+            },
+            {
+                preserveState: true,
+                onFinish: () => {
+                    setIsLoading(false);
+                    window.scrollTo({ top: 0, behavior: "smooth" });
+                },
+            }
+        );
+    };
+
+    const hasActiveFilters = selectedCategory !== "all" || selectedSource !== "all" || searchQuery;
+
     return (
-        <div className={`min-h-screen bg-slate-50 dark:bg-slate-900 transition-colors duration-300`}>
-            <Head title="Artikel & Berita - Semakmur" />
+        <div className="min-h-screen bg-slate-50 dark:bg-slate-900 transition-colors duration-300 font-sans">
+            <Head title={t("articles.title") + " - Semakmur"} />
 
             <Navbar theme={theme} toggleTheme={toggleTheme} />
 
-            <main className="pt-20 pb-24">
+            <main className="pt-20">
                 {/* Hero Section */}
-                <section className="relative py-20 bg-blue-600 overflow-hidden">
-                    <div className="absolute inset-0 bg-[url('/images/semakmur/pattern-white.png')] opacity-10"></div>
-                    <div className="container mx-auto px-4 md:px-6 relative z-10 text-center">
-                        <motion.h1
-                            initial={{ opacity: 0, y: 20 }}
+                <section className="relative py-24 lg:py-32 overflow-hidden">
+                    <div className="absolute inset-0 bg-gradient-to-br from-blue-600 via-blue-700 to-indigo-800 dark:from-slate-900 dark:via-blue-900 dark:to-slate-900" />
+                    <div className="absolute inset-0 bg-[url('/images/pattern-grid.svg')] opacity-10" />
+
+                    {/* Abstract Shapes */}
+                    <div className="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none">
+                        <div className="absolute -top-24 -left-24 w-96 h-96 bg-blue-400/20 rounded-full blur-3xl animate-pulse" />
+                        <div className="absolute top-1/2 right-0 w-64 h-64 bg-indigo-400/20 rounded-full blur-3xl animate-pulse delay-1000" />
+                    </div>
+
+                    <div className="container mx-auto px-4 md:px-6 relative z-10">
+                        <motion.div
+                            initial={{ opacity: 0, y: 30 }}
                             animate={{ opacity: 1, y: 0 }}
-                            className="text-4xl md:text-5xl font-bold text-white mb-6"
+                            transition={{ duration: 0.8 }}
+                            className="text-center max-w-4xl mx-auto space-y-8"
                         >
-                            {t("articles.hero.title")}
-                        </motion.h1>
-                        <motion.p
-                            initial={{ opacity: 0, y: 20 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ delay: 0.1 }}
-                            className="text-xl text-blue-100 max-w-2xl mx-auto"
-                        >
-                            {t("articles.hero.subtitle")}
-                        </motion.p>
+                            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-white text-sm font-bold tracking-wide uppercase shadow-lg">
+                                <span className="relative flex h-2 w-2">
+                                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-400 opacity-75"></span>
+                                    <span className="relative inline-flex rounded-full h-2 w-2 bg-blue-500"></span>
+                                </span>
+                                {t("articles.badge")}
+                            </div>
+
+                            <h1 className="text-5xl md:text-6xl lg:text-7xl font-extrabold text-white tracking-tight leading-tight">
+                                {t("articles.title")}
+                            </h1>
+
+                            <p className="text-xl md:text-2xl text-blue-100/90 max-w-2xl mx-auto leading-relaxed">
+                                {t("articles.subtitle")}
+                            </p>
+
+                            {/* Search Bar */}
+                            <div className="max-w-2xl mx-auto pt-8">
+                                <div className="relative group">
+                                    <div className="absolute -inset-1 bg-gradient-to-r from-blue-400 to-indigo-400 rounded-2xl blur opacity-25 group-hover:opacity-50 transition duration-1000 group-hover:duration-200" />
+                                    <div className="relative">
+                                        <Search className="absolute left-5 top-1/2 -translate-y-1/2 w-6 h-6 text-slate-400 group-focus-within:text-blue-500 transition-colors" />
+                                        <input
+                                            type="text"
+                                            value={searchQuery}
+                                            onChange={(e) => setSearchQuery(e.target.value)}
+                                            placeholder={t("articles.search_placeholder")}
+                                            className="w-full pl-14 pr-12 py-5 rounded-2xl bg-white/95 backdrop-blur-xl border-0 shadow-2xl text-lg text-gray-900 placeholder-gray-500 focus:ring-4 focus:ring-blue-500/20 transition-all"
+                                        />
+                                        {searchQuery && (
+                                            <button
+                                                onClick={() => setSearchQuery("")}
+                                                className="absolute right-5 top-1/2 -translate-y-1/2 p-1 rounded-full hover:bg-slate-100 text-slate-400 hover:text-slate-600 transition-all"
+                                            >
+                                                <X className="w-5 h-5" />
+                                            </button>
+                                        )}
+                                    </div>
+                                </div>
+                            </div>
+                        </motion.div>
                     </div>
                 </section>
 
-                {/* Articles Grid */}
-                <section className="py-16">
+                {/* Content Section */}
+                <section className="relative -mt-12 pb-24 z-20">
                     <div className="container mx-auto px-4 md:px-6">
-                        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-                            {articles.map((article, index) => (
-                                <motion.article
-                                    key={article.id}
-                                    initial={{ opacity: 0, y: 20 }}
-                                    whileInView={{ opacity: 1, y: 0 }}
-                                    viewport={{ once: true }}
-                                    transition={{ delay: index * 0.1 }}
-                                    className="bg-white dark:bg-slate-800 rounded-2xl overflow-hidden shadow-lg hover:shadow-xl transition-all group"
-                                >
-                                    <div className="relative h-48 overflow-hidden">
-                                        <img
-                                            src={article.image}
-                                            alt={article.title}
-                                            className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
-                                        />
-                                        <div className="absolute top-4 left-4 bg-blue-600 text-white text-xs font-bold px-3 py-1 rounded-full">
-                                            {article.category}
-                                        </div>
+                        {/* Filters Card */}
+                        <motion.div
+                            initial={{ opacity: 0, y: 20 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            transition={{ delay: 0.2 }}
+                            className="bg-white dark:bg-slate-800 rounded-3xl shadow-xl border border-slate-100 dark:border-slate-700/50 p-6 mb-12 backdrop-blur-xl"
+                        >
+                            <div className="flex flex-col lg:flex-row gap-6 items-start lg:items-center justify-between">
+                                <div className="flex flex-wrap gap-4 w-full lg:w-auto">
+                                    {/* Category Filter */}
+                                    <div className="relative min-w-[200px] flex-1 lg:flex-none">
+                                        <Filter className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
+                                        <select
+                                            value={selectedCategory}
+                                            onChange={(e) => {
+                                                setSelectedCategory(e.target.value);
+                                                applyFilters({ category: e.target.value !== "all" ? e.target.value : undefined });
+                                            }}
+                                            className="w-full pl-10 pr-8 py-2.5 rounded-xl bg-white dark:bg-slate-900/50 border border-gray-200 dark:border-slate-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all appearance-none cursor-pointer hover:bg-gray-50 dark:hover:bg-slate-800"
+                                        >
+                                            <option value="all">{t("articles.filters.all_categories")}</option>
+                                            {categories.map((cat) => (
+                                                <option key={cat} value={cat}>
+                                                    {cat}
+                                                </option>
+                                            ))}
+                                        </select>
                                     </div>
-                                    <div className="p-6">
-                                        <div className="text-sm text-slate-500 dark:text-slate-400 mb-3">
-                                            {new Date(article.published_at).toLocaleDateString(i18n.language === 'id' ? 'id-ID' : 'en-US', { year: 'numeric', month: 'long', day: 'numeric' })}
-                                        </div>
-                                        <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-3 line-clamp-2 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
-                                            {article.title}
-                                        </h3>
-                                        <p className="text-slate-600 dark:text-slate-300 mb-4 line-clamp-3">
-                                            {article.excerpt}
-                                        </p>
-                                        <a href={`/artikel/${article.slug}`} className="inline-flex items-center text-blue-600 dark:text-blue-400 font-semibold hover:gap-2 transition-all">
-                                            {t("articles.read_more")}
-                                            <svg className="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
-                                        </a>
-                                    </div>
-                                </motion.article>
-                            ))}
-                        </div>
 
-                        {articles.length === 0 && (
-                            <div className="text-center py-20">
-                                <p className="text-slate-500 dark:text-slate-400 text-lg">{t("articles.empty")}</p>
+                                    {/* Source Filter */}
+                                    <div className="relative min-w-[180px] flex-1 lg:flex-none">
+                                        <SlidersHorizontal className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
+                                        <select
+                                            value={selectedSource}
+                                            onChange={(e) => {
+                                                setSelectedSource(e.target.value);
+                                                applyFilters({ source: e.target.value });
+                                            }}
+                                            className="w-full pl-10 pr-8 py-2.5 rounded-xl bg-white dark:bg-slate-900/50 border border-gray-200 dark:border-slate-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all appearance-none cursor-pointer hover:bg-gray-50 dark:hover:bg-slate-800"
+                                        >
+                                            <option value="all">{t("articles.filters.all_sources")}</option>
+                                            <option value="semakmur">Semakmur</option>
+                                            <option value="dppgpei">DPPGPEI</option>
+                                        </select>
+                                    </div>
+
+                                    {/* Sort */}
+                                    <div className="relative min-w-[180px] flex-1 lg:flex-none">
+                                        <select
+                                            value={selectedSort}
+                                            onChange={(e) => {
+                                                setSelectedSort(e.target.value);
+                                                applyFilters({ sort: e.target.value } as any);
+                                            }}
+                                            className="w-full px-4 py-2.5 rounded-xl bg-white dark:bg-slate-900/50 border border-gray-200 dark:border-slate-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all appearance-none cursor-pointer hover:bg-gray-50 dark:hover:bg-slate-800"
+                                        >
+                                            <option value="newest">{t("articles.sort.newest")}</option>
+                                            <option value="oldest">{t("articles.sort.oldest")}</option>
+                                            <option value="a-z">{t("articles.sort.a_z")}</option>
+                                            <option value="z-a">{t("articles.sort.z_a")}</option>
+                                        </select>
+                                    </div>
+
+                                    {hasActiveFilters && (
+                                        <button
+                                            onClick={clearFilters}
+                                            className="px-4 py-2.5 rounded-xl bg-red-50 dark:bg-red-900/20 text-red-600 dark:text-red-400 hover:bg-red-100 dark:hover:bg-red-900/40 transition-all flex items-center gap-2 font-medium"
+                                        >
+                                            <X className="w-4 h-4" />
+                                            {t("articles.filters.clear_all")}
+                                        </button>
+                                    )}
+                                </div>
+
+                                {/* Results Count */}
+                                <div className="text-sm font-medium text-slate-500 dark:text-slate-400 bg-slate-50 dark:bg-slate-900/50 px-4 py-2 rounded-lg border border-slate-100 dark:border-slate-800">
+                                    {t("articles.pagination.showing", {
+                                        from: pagination.from,
+                                        to: pagination.to,
+                                        total: pagination.total,
+                                    })}
+                                </div>
                             </div>
-                        )}
+                        </motion.div>
 
-                        {articles.length > 0 && (
-                            <div className="mt-16 text-center">
-                                <Button size="xl" outline className="rounded-full px-8">
-                                    {t("articles.load_more")}
-                                </Button>
+                        {/* Articles Grid */}
+                        <AnimatePresence mode="wait">
+                            {isLoading ? (
+                                <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                                    {[...Array(6)].map((_, i) => (
+                                        <ArticleCardSkeleton key={i} />
+                                    ))}
+                                </div>
+                            ) : articles.length > 0 ? (
+                                <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                                    {articles.map((article, index) => (
+                                        <ArticleCard
+                                            key={article.id}
+                                            article={article}
+                                            index={index}
+                                        />
+                                    ))}
+                                </div>
+                            ) : (
+                                <motion.div
+                                    initial={{ opacity: 0, scale: 0.95 }}
+                                    animate={{ opacity: 1, scale: 1 }}
+                                    className="text-center py-32 bg-white dark:bg-slate-800 rounded-3xl border border-slate-100 dark:border-slate-700 shadow-sm"
+                                >
+                                    <div className="w-24 h-24 bg-slate-50 dark:bg-slate-900 rounded-full flex items-center justify-center mx-auto mb-6">
+                                        <Search className="w-10 h-10 text-slate-300 dark:text-slate-600" />
+                                    </div>
+                                    <h3 className="text-2xl font-bold text-slate-900 dark:text-white mb-2">
+                                        {t("articles.empty.title")}
+                                    </h3>
+                                    <p className="text-slate-600 dark:text-slate-400 max-w-md mx-auto">
+                                        {t("articles.empty.description")}
+                                    </p>
+                                    <button
+                                        onClick={clearFilters}
+                                        className="mt-8 px-6 py-2.5 bg-blue-600 hover:bg-blue-700 text-white rounded-xl font-medium transition-colors shadow-lg shadow-blue-500/30"
+                                    >
+                                        {t("articles.filters.clear_all")}
+                                    </button>
+                                </motion.div>
+                            )}
+                        </AnimatePresence>
+
+                        {/* Pagination */}
+                        {!isLoading && articles.length > 0 && pagination.last_page > 1 && (
+                            <div className="mt-16 flex items-center justify-center gap-3">
+                                <button
+                                    onClick={() => goToPage(pagination.current_page - 1)}
+                                    disabled={pagination.current_page === 1}
+                                    className="w-12 h-12 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white disabled:opacity-50 disabled:cursor-not-allowed hover:bg-slate-50 dark:hover:bg-slate-700 transition-all flex items-center justify-center shadow-sm hover:shadow-md"
+                                >
+                                    <ChevronLeft className="w-5 h-5" />
+                                </button>
+
+                                <div className="flex gap-2">
+                                    {[...Array(pagination.last_page)].map((_, i) => {
+                                        const page = i + 1;
+                                        if (
+                                            page === 1 ||
+                                            page === pagination.last_page ||
+                                            (page >= pagination.current_page - 1 && page <= pagination.current_page + 1)
+                                        ) {
+                                            return (
+                                                <button
+                                                    key={page}
+                                                    onClick={() => goToPage(page)}
+                                                    className={`w-12 h-12 rounded-xl transition-all font-medium text-lg ${page === pagination.current_page
+                                                        ? "bg-blue-600 text-white shadow-lg shadow-blue-500/30 scale-105"
+                                                        : "bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white hover:bg-slate-50 dark:hover:bg-slate-700"
+                                                        }`}
+                                                >
+                                                    {page}
+                                                </button>
+                                            );
+                                        } else if (
+                                            page === pagination.current_page - 2 ||
+                                            page === pagination.current_page + 2
+                                        ) {
+                                            return <span key={page} className="flex items-center px-2 text-slate-400">...</span>;
+                                        }
+                                        return null;
+                                    })}
+                                </div>
+
+                                <button
+                                    onClick={() => goToPage(pagination.current_page + 1)}
+                                    disabled={pagination.current_page === pagination.last_page}
+                                    className="w-12 h-12 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white disabled:opacity-50 disabled:cursor-not-allowed hover:bg-slate-50 dark:hover:bg-slate-700 transition-all flex items-center justify-center shadow-sm hover:shadow-md"
+                                >
+                                    <ChevronRight className="w-5 h-5" />
+                                </button>
                             </div>
                         )}
                     </div>
