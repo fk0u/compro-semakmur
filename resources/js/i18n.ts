@@ -10,6 +10,9 @@ const resources = {
                 services: "Services",
                 faq: "FAQ",
                 contact: "Contact",
+                articles: "Articles",
+                login: "Login",
+                theme_mode: "Appearance Mode",
             },
             hero: {
                 badge: "Leading Export Marketplace in Indonesia",
@@ -130,11 +133,33 @@ const resources = {
                     office: "Office Location",
                 },
             },
+            articles: {
+                hero: {
+                    title: "Export Insights & News",
+                    subtitle: "Get the latest updates on global market trends, export regulations, and Indonesian MSME success stories.",
+                },
+                read_more: "Read More",
+                empty: "No articles available at the moment.",
+                load_more: "Load More",
+            },
             footer: {
                 desc: "Innovative export marketplace connecting Indonesian MSMEs with the global market. Supported by PT. Semakmur Trading and GPEI.",
                 menu: "Menu",
                 legal: "Legal",
                 rights: "Semakmur Indonesia. All rights reserved.",
+                powered_by: "Powered by PT. Semakmur Trading",
+                links: {
+                    title: "Quick Links",
+                },
+                legal_links: {
+                    title: "Legal",
+                    privacy: "Privacy Policy",
+                    terms: "Terms & Conditions",
+                    cookie: "Cookie Policy",
+                },
+                contact: {
+                    title: "Contact Us",
+                },
             },
             fab: {
                 messages: ["Free Consultation", "Contact Us", "Ready to Help", "Need Help?", "Any Questions?", "Chat Now!"],
@@ -142,6 +167,19 @@ const resources = {
                 cta: "Chat via WhatsApp",
                 team: "Semakmur Team",
                 status: "Online • Ready to help",
+            },
+            error: {
+                title: {
+                    404: "Page Not Found",
+                    500: "Server Error",
+                    403: "Forbidden",
+                },
+                desc: {
+                    404: "Sorry, the page you are looking for could not be found.",
+                    500: "Whoops, something went wrong on our servers.",
+                    403: "Sorry, you are forbidden from accessing this page.",
+                },
+                cta: "Back to Home",
             },
         },
     },
@@ -152,6 +190,9 @@ const resources = {
                 services: "Layanan",
                 faq: "FAQ",
                 contact: "Kontak",
+                articles: "Artikel",
+                login: "Masuk",
+                theme_mode: "Mode Tampilan",
             },
             hero: {
                 badge: "Marketplace Ekspor Terdepan di Indonesia",
@@ -272,11 +313,33 @@ const resources = {
                     office: "Lokasi Kantor",
                 },
             },
+            articles: {
+                hero: {
+                    title: "Wawasan & Berita Ekspor",
+                    subtitle: "Dapatkan informasi terbaru seputar tren pasar global, regulasi ekspor, dan kisah sukses UMKM Indonesia.",
+                },
+                read_more: "Baca Selengkapnya",
+                empty: "Belum ada artikel yang tersedia saat ini.",
+                load_more: "Muat Lebih Banyak",
+            },
             footer: {
                 desc: "Marketplace ekspor hasil kolaborasi PT. Semakmur Trading dan GPEI. Membantu UMKM Indonesia menembus pasar global dengan aman dan terpercaya.",
                 menu: "Menu",
                 legal: "Legal",
                 rights: "Semakmur Indonesia. All rights reserved.",
+                powered_by: "Powered by PT. Semakmur Trading",
+                links: {
+                    title: "Tautan Cepat",
+                },
+                legal_links: {
+                    title: "Legal",
+                    privacy: "Kebijakan Privasi",
+                    terms: "Syarat & Ketentuan",
+                    cookie: "Kebijakan Cookie",
+                },
+                contact: {
+                    title: "Hubungi Kami",
+                },
             },
             fab: {
                 messages: ["Konsultasi Gratis", "Hubungi Kami", "Siap Membantu", "Butuh Bantuan?", "Ada Pertanyaan?", "Chat Sekarang!"],
@@ -284,6 +347,19 @@ const resources = {
                 cta: "Chat via WhatsApp",
                 team: "Tim Semakmur",
                 status: "Online • Siap membantu",
+            },
+            error: {
+                title: {
+                    404: "Halaman Tidak Ditemukan",
+                    500: "Terjadi Kesalahan Server",
+                    403: "Akses Ditolak",
+                },
+                desc: {
+                    404: "Maaf, halaman yang Anda cari tidak dapat ditemukan.",
+                    500: "Ups, terjadi kesalahan pada server kami.",
+                    403: "Maaf, Anda tidak memiliki akses ke halaman ini.",
+                },
+                cta: "Kembali ke Beranda",
             },
         },
     },

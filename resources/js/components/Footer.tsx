@@ -30,11 +30,11 @@ const Footer: React.FC = () => {
                     </div>
 
                     <div>
-                        <h4 className="font-bold text-lg mb-6">{t("footer.legal.title")}</h4>
+                        <h4 className="font-bold text-lg mb-6">{t("footer.legal_links.title")}</h4>
                         <ul className="space-y-4 text-sm text-slate-400">
-                            <li><a href="#" className="hover:text-white transition-colors">{t("footer.legal.privacy")}</a></li>
-                            <li><a href="#" className="hover:text-white transition-colors">{t("footer.legal.terms")}</a></li>
-                            <li><a href="#" className="hover:text-white transition-colors">{t("footer.legal.cookie")}</a></li>
+                            <li><a href="#" className="hover:text-white transition-colors">{t("footer.legal_links.privacy")}</a></li>
+                            <li><a href="#" className="hover:text-white transition-colors">{t("footer.legal_links.terms")}</a></li>
+                            <li><a href="#" className="hover:text-white transition-colors">{t("footer.legal_links.cookie")}</a></li>
                         </ul>
                     </div>
 
@@ -60,10 +60,10 @@ const Footer: React.FC = () => {
                 <div className="border-t border-slate-800 pt-8 flex flex-col sm:flex-row items-center justify-between gap-6 text-center sm:text-left">
                     <div className="space-y-1">
                         <p className="text-sm text-slate-500">
-                            © 2025 Semakmur. All rights reserved.
+                            {t("footer.rights")}
                         </p>
                         <p className="text-xs text-slate-600">
-                            Powered by PT. Semakmur Trading
+                            {t("footer.powered_by")}
                         </p>
                     </div>
                     <div className="flex gap-6">

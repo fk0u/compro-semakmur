@@ -113,7 +113,7 @@ const Navbar: React.FC<NavbarProps> = ({ theme, toggleTheme }) => {
                                 onClick={() => setIsMobileMenuOpen(false)}
                                 className="text-slate-900 dark:text-slate-100 py-2 border-b border-slate-100 dark:border-slate-800"
                             >
-                                Artikel
+                                {t("nav.articles")}
                             </a>
                         </nav>
 
@@ -134,7 +134,7 @@ const Navbar: React.FC<NavbarProps> = ({ theme, toggleTheme }) => {
                             </div>
 
                             <div className="flex items-center gap-4">
-                                <span className="text-sm font-medium text-slate-600 dark:text-slate-300">Mode Tampilan</span>
+                                <span className="text-sm font-medium text-slate-600 dark:text-slate-300">{t("nav.theme_mode")}</span>
                                 <ThemeToggle theme={theme} toggleTheme={toggleTheme} />
                             </div>
                         </div>

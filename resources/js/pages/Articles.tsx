@@ -58,7 +58,7 @@ const Articles: React.FC<ArticlesProps> = ({ articles }) => {
                             animate={{ opacity: 1, y: 0 }}
                             className="text-4xl md:text-5xl font-bold text-white mb-6"
                         >
-                            Wawasan & Berita Ekspor
+                            {t("articles.hero.title")}
                         </motion.h1>
                         <motion.p
                             initial={{ opacity: 0, y: 20 }}
@@ -66,7 +66,7 @@ const Articles: React.FC<ArticlesProps> = ({ articles }) => {
                             transition={{ delay: 0.1 }}
                             className="text-xl text-blue-100 max-w-2xl mx-auto"
                         >
-                            Dapatkan informasi terbaru seputar tren pasar global, regulasi ekspor, dan kisah sukses UMKM Indonesia.
+                            {t("articles.hero.subtitle")}
                         </motion.p>
                     </div>
                 </section>
@@ -96,7 +96,7 @@ const Articles: React.FC<ArticlesProps> = ({ articles }) => {
                                     </div>
                                     <div className="p-6">
                                         <div className="text-sm text-slate-500 dark:text-slate-400 mb-3">
-                                            {new Date(article.published_at).toLocaleDateString('id-ID', { year: 'numeric', month: 'long', day: 'numeric' })}
+                                            {new Date(article.published_at).toLocaleDateString(i18n.language === 'id' ? 'id-ID' : 'en-US', { year: 'numeric', month: 'long', day: 'numeric' })}
                                         </div>
                                         <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-3 line-clamp-2 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
                                             {article.title}
@@ -105,7 +105,7 @@ const Articles: React.FC<ArticlesProps> = ({ articles }) => {
                                             {article.excerpt}
                                         </p>
                                         <a href={`/artikel/${article.slug}`} className="inline-flex items-center text-blue-600 dark:text-blue-400 font-semibold hover:gap-2 transition-all">
-                                            Baca Selengkapnya
+                                            {t("articles.read_more")}
                                             <svg className="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
                                         </a>
                                     </div>
@@ -115,14 +115,14 @@ const Articles: React.FC<ArticlesProps> = ({ articles }) => {
 
                         {articles.length === 0 && (
                             <div className="text-center py-20">
-                                <p className="text-slate-500 dark:text-slate-400 text-lg">Belum ada artikel yang tersedia saat ini.</p>
+                                <p className="text-slate-500 dark:text-slate-400 text-lg">{t("articles.empty")}</p>
                             </div>
                         )}
 
                         {articles.length > 0 && (
                             <div className="mt-16 text-center">
                                 <Button size="xl" outline className="rounded-full px-8">
-                                    Muat Lebih Banyak
+                                    {t("articles.load_more")}
                                 </Button>
                             </div>
                         )}
