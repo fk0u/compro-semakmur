@@ -22,6 +22,10 @@ interface ArticleCardProps {
 
 const ArticleCard: React.FC<ArticleCardProps> = ({ article, index = 0 }) => {
     const { t } = useTranslation();
+
+    // Detect if dark mode is active
+    const isDarkMode = typeof document !== 'undefined' && document.documentElement.classList.contains('dark');
+
     const formatDate = (dateString: string) => {
         try {
             const date = new Date(dateString);
@@ -83,8 +87,11 @@ const ArticleCard: React.FC<ArticleCardProps> = ({ article, index = 0 }) => {
                             </div>
                         </div>
 
-                        {/* Title */}
-                        <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-3 line-clamp-2 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors duration-300">
+                        {/* Title with dynamic color */}
+                        <h3
+                            className="text-xl font-bold mb-3 line-clamp-2 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors duration-300"
+                            style={{ color: isDarkMode ? '#ffffff' : '#000000' }}
+                        >
                             {article.title}
                         </h3>
 
