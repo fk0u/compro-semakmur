@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState, useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { Link } from "@inertiajs/react";
 import { Calendar, Clock, Tag, ExternalLink } from "lucide-react";
@@ -22,9 +22,25 @@ interface ArticleCardProps {
 
 const ArticleCard: React.FC<ArticleCardProps> = ({ article, index = 0 }) => {
     const { t } = useTranslation();
+    const [isDarkMode, setIsDarkMode] = useState(false);
 
-    // Detect if dark mode is active
-    const isDarkMode = typeof document !== 'undefined' && document.documentElement.classList.contains('dark');
+    useEffect(() => {
+        // Initial check
+        const checkDarkMode = () => {
+            setIsDarkMode(document.documentElement.classList.contains('dark'));
+        };
+
+        checkDarkMode();
+
+        // Watch for theme changes
+        const observer = new MutationObserver(checkDarkMode);
+        observer.observe(document.documentElement, {
+            attributes: true,
+            attributeFilter: ['class']
+        });
+
+        return () => observer.disconnect();
+    }, []);
 
     const formatDate = (dateString: string) => {
         try {

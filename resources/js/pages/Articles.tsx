@@ -161,7 +161,7 @@ const Articles: React.FC<ArticlesProps> = ({
 
             <Navbar theme={theme} toggleTheme={toggleTheme} />
 
-            <main className="pt-20">
+            <main className="pt-0">
                 {/* Hero Section */}
                 <section className="relative py-24 lg:py-32 overflow-hidden">
                     <div className="absolute inset-0 bg-gradient-to-br from-blue-600 via-blue-700 to-indigo-800 dark:from-slate-900 dark:via-blue-900 dark:to-slate-900" />
@@ -207,7 +207,8 @@ const Articles: React.FC<ArticlesProps> = ({
                                             value={searchQuery}
                                             onChange={(e) => setSearchQuery(e.target.value)}
                                             placeholder={t("articles.search_placeholder")}
-                                            className="w-full pl-14 pr-12 py-5 rounded-2xl bg-white/95 backdrop-blur-xl border-0 shadow-2xl text-lg text-gray-900 placeholder-gray-500 focus:ring-4 focus:ring-blue-500/20 transition-all"
+                                            className="w-full pl-14 pr-12 py-5 rounded-2xl bg-white/95 backdrop-blur-xl border-0 shadow-2xl text-lg placeholder-gray-500 focus:ring-4 focus:ring-blue-500/20 transition-all"
+                                            style={{ color: '#000000' }}
                                         />
                                         {searchQuery && (
                                             <button
@@ -245,7 +246,8 @@ const Articles: React.FC<ArticlesProps> = ({
                                                 setSelectedCategory(e.target.value);
                                                 applyFilters({ category: e.target.value !== "all" ? e.target.value : undefined });
                                             }}
-                                            className="w-full pl-10 pr-8 py-2.5 rounded-xl bg-white dark:bg-slate-900/50 border border-gray-200 dark:border-slate-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all appearance-none cursor-pointer hover:bg-gray-50 dark:hover:bg-slate-800"
+                                            className="w-full pl-10 pr-8 py-2.5 rounded-xl bg-white dark:bg-slate-900/50 border border-gray-200 dark:border-slate-700 focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all appearance-none cursor-pointer hover:bg-gray-50 dark:hover:bg-slate-800"
+                                            style={{ color: '#000000' }}
                                         >
                                             <option value="all">{t("articles.filters.all_categories")}</option>
                                             {categories.map((cat) => (
@@ -265,7 +267,8 @@ const Articles: React.FC<ArticlesProps> = ({
                                                 setSelectedSource(e.target.value);
                                                 applyFilters({ source: e.target.value });
                                             }}
-                                            className="w-full pl-10 pr-8 py-2.5 rounded-xl bg-white dark:bg-slate-900/50 border border-gray-200 dark:border-slate-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all appearance-none cursor-pointer hover:bg-gray-50 dark:hover:bg-slate-800"
+                                            className="w-full pl-10 pr-8 py-2.5 rounded-xl bg-white dark:bg-slate-900/50 border border-gray-200 dark:border-slate-700 focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all appearance-none cursor-pointer hover:bg-gray-50 dark:hover:bg-slate-800"
+                                            style={{ color: '#000000' }}
                                         >
                                             <option value="all">{t("articles.filters.all_sources")}</option>
                                             <option value="semakmur">Semakmur</option>
@@ -281,7 +284,8 @@ const Articles: React.FC<ArticlesProps> = ({
                                                 setSelectedSort(e.target.value);
                                                 applyFilters({ sort: e.target.value } as any);
                                             }}
-                                            className="w-full px-4 py-2.5 rounded-xl bg-white dark:bg-slate-900/50 border border-gray-200 dark:border-slate-700 text-gray-900 dark:text-white focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all appearance-none cursor-pointer hover:bg-gray-50 dark:hover:bg-slate-800"
+                                            className="w-full px-4 py-2.5 rounded-xl bg-white dark:bg-slate-900/50 border border-gray-200 dark:border-slate-700 focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all appearance-none cursor-pointer hover:bg-gray-50 dark:hover:bg-slate-800"
+                                            style={{ color: '#000000' }}
                                         >
                                             <option value="newest">{t("articles.sort.newest")}</option>
                                             <option value="oldest">{t("articles.sort.oldest")}</option>
@@ -406,11 +410,11 @@ const Articles: React.FC<ArticlesProps> = ({
                             </div>
                         )}
                     </div>
-                </section>
-            </main>
+                </section >
+            </main >
 
             <Footer />
-        </div>
+        </div >
     );
 };
 

@@ -299,132 +299,191 @@ const Landing: React.FC = () => {
             </div>
           </motion.div>
         </div>
-      </section >
+      </section>
 
       {/* SERVICES SECTION */}
-      < section id="services" className="bg-slate-50 dark:bg-slate-900 py-24 lg:py-32 relative" >
-        <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-[0.03] dark:opacity-[0.05]"></div>
-        <div className="container mx-auto px-4 md:px-6 relative z-10">
-          <div className="text-center max-w-3xl mx-auto space-y-6 mb-20">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-600 dark:bg-blue-900/30 border-2 border-blue-700 dark:border-blue-700 text-white dark:text-blue-200 text-xs font-bold tracking-wide uppercase">
-              {t("packages.badge")}
-            </div>
-            <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-slate-900 dark:text-slate-50">
-              {t("packages.title")}
-            </h2>
+      <section id="services" className="bg-white dark:bg-slate-950 py-20 lg:py-28 relative">
+        <div className="container mx-auto px-4 md:px-6">
+          {/* Header - Centered */}
+          <div className="max-w-3xl mx-auto mb-16 text-center">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6 }}
+            >
+              <div className="inline-block mb-4">
+                <span className="text-sm font-semibold text-blue-600 dark:text-blue-400 tracking-wide uppercase">
+                  {t("packages.badge")}
+                </span>
+              </div>
+              <h2 className="text-4xl md:text-5xl font-bold text-slate-900 dark:text-slate-50 mb-6 leading-tight">
+                {t("packages.title")}
+              </h2>
+              <p className="text-lg text-slate-600 dark:text-slate-400 leading-relaxed">
+                {t("packages.subtitle")}
+              </p>
+            </motion.div>
           </div>
-          <div className="flex overflow-x-auto snap-x snap-mandatory gap-6 pb-8 -mx-4 px-4 md:grid md:grid-cols-2 lg:grid-cols-3 md:gap-8 md:pb-0 md:mx-0 md:px-0 md:overflow-visible scrollbar-hide">
+
+          {/* Packages - Balanced Grid */}
+          <div className="grid lg:grid-cols-2 gap-6 lg:gap-8">
             {/* Starter Package */}
             <motion.div
-              initial={{ opacity: 0, x: -30 }}
+              initial={{ opacity: 0, x: -20 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.5 }}
-              className="snap-center flex-shrink-0 w-[85vw] md:w-auto h-full"
+              transition={{ duration: 0.6 }}
             >
-              <Card className="h-full border-0 shadow-none hover:shadow-none transition-all duration-500 hover:-translate-y-2 bg-white dark:bg-slate-950 rounded-[2rem] overflow-hidden group">
-                <div className="p-8 space-y-6 flex flex-col h-full">
-                  <div className="w-14 h-14 rounded-2xl bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 flex items-center justify-center text-2xl mb-4 group-hover:scale-110 transition-transform">🌱</div>
+              <div className="h-full bg-slate-50 dark:bg-slate-900 rounded-2xl p-8 border border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 transition-colors duration-300 flex flex-col">
+                <div className="flex items-start justify-between mb-6">
                   <div>
-                    <h3 className="text-2xl font-bold text-slate-900 dark:text-slate-100">{t("packages.starter.title")}</h3>
-                    <p className="text-slate-500 dark:text-slate-400 mt-1">{t("packages.starter.subtitle")}</p>
+                    <h3 className="text-2xl font-bold text-slate-900 dark:text-slate-100 mb-1">
+                      {t("packages.starter.title")}
+                    </h3>
+                    <p className="text-sm text-slate-500 dark:text-slate-400">
+                      {t("packages.starter.subtitle")}
+                    </p>
                   </div>
-                  <p className="text-slate-600 dark:text-slate-400 leading-relaxed flex-grow">
-                    {t("packages.starter.desc")}
-                  </p>
-                  <div className="pt-6 border-t border-slate-100 dark:border-slate-800">
-                    <h4 className="font-bold text-lg mb-4 text-slate-900 dark:text-slate-100">{t("packages.consultation")}</h4>
-                    <p className="text-slate-500 text-sm mb-6">{t("packages.free")}</p>
-                    <Button className="w-full rounded-xl bg-blue-600 hover:bg-blue-700 text-white border-0 transition-colors shadow-none">
-                      {t("packages.starter.cta")}
-                    </Button>
+                  <div className="w-12 h-12 rounded-xl bg-blue-100 dark:bg-blue-900/30 flex items-center justify-center text-2xl flex-shrink-0">
+                    🌱
                   </div>
                 </div>
-              </Card>
+
+                <p className="text-slate-600 dark:text-slate-400 mb-8 leading-relaxed flex-grow">
+                  {t("packages.starter.desc")}
+                </p>
+
+                <div className="pt-6 border-t border-slate-200 dark:border-slate-800 mt-auto">
+                  <div className="mb-6">
+                    <p className="text-sm text-slate-500 dark:text-slate-400 mb-1">
+                      {t("packages.consultation")}
+                    </p>
+                    <p className="text-3xl font-bold text-slate-900 dark:text-slate-100">
+                      {t("packages.free")}
+                    </p>
+                  </div>
+                  <Button
+                    className="w-full bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 hover:bg-slate-800 dark:hover:bg-slate-200 border-0 rounded-xl"
+                  >
+                    {t("packages.starter.cta")}
+                  </Button>
+                </div>
+              </div>
             </motion.div>
 
-            {/* Professional Package */}
+            {/* Professional Package - Featured */}
             <motion.div
-              initial={{ opacity: 0, x: 30 }}
+              initial={{ opacity: 0, x: 20 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: 0.2 }}
-              className="relative snap-center flex-shrink-0 w-[85vw] md:w-auto h-full"
+              transition={{ duration: 0.6, delay: 0.1 }}
             >
-              <div className="absolute inset-0 bg-gradient-to-b from-blue-600 to-cyan-500 rounded-[2rem] blur-xl opacity-20"></div>
-              <Card className="relative h-full border-0 bg-blue-600 text-white rounded-[2rem] overflow-hidden z-10 hover:scale-[1.02] transition-transform duration-500 shadow-none w-full max-w-full">
-                <div className="p-8 space-y-6 flex flex-col h-full">
-                  <div className="flex justify-between items-start">
-                    <div>
-                      <h3 className="text-3xl font-bold text-white">{t("packages.professional.title")}</h3>
-                      <p className="text-blue-100 mt-1 max-w-xs">{t("packages.professional.desc")}</p>
+              <div className="relative h-full bg-gradient-to-br from-blue-600 to-blue-700 dark:from-blue-700 dark:to-blue-800 rounded-2xl p-8 lg:p-10 text-white overflow-hidden flex flex-col">
+                {/* Subtle Pattern */}
+                <div className="absolute inset-0 opacity-10" style={{ backgroundImage: 'radial-gradient(circle at 2px 2px, white 1px, transparent 0)', backgroundSize: '32px 32px' }}></div>
+
+                <div className="relative flex-grow">
+                  <div className="flex items-start justify-between mb-8">
+                    <div className="flex-1">
+                      <div className="inline-block px-3 py-1 bg-white/20 backdrop-blur-sm rounded-full text-xs font-semibold mb-4">
+                        RECOMMENDED
+                      </div>
+                      <h3 className="text-3xl lg:text-4xl font-bold mb-2">
+                        {t("packages.professional.title")}
+                      </h3>
+                      <p className="text-blue-100 text-base">
+                        {t("packages.professional.desc")}
+                      </p>
+                    </div>
+                    <div className="w-14 h-14 rounded-xl bg-white/20 backdrop-blur-sm flex items-center justify-center text-3xl flex-shrink-0 ml-4">
+                      💼
                     </div>
                   </div>
 
-                  <div className="flex-grow space-y-4 py-4">
+                  <div className="grid sm:grid-cols-2 gap-x-8 gap-y-4 mb-10">
                     {(t("packages.professional.features", { returnObjects: true }) as string[]).map((feature, i) => (
-                      <div key={i} className="flex items-center gap-3 text-sm text-white/90">
-                        <div className="w-5 h-5 rounded-full bg-white/20 flex items-center justify-center flex-shrink-0">
-                          <svg className="w-3 h-3 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="3" d="M5 13l4 4L19 7" /></svg>
-                        </div>
-                        {feature}
+                      <div key={i} className="flex items-start gap-3">
+                        <svg className="w-5 h-5 text-white flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
+                          <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
+                        </svg>
+                        <span className="text-sm text-white/95 leading-relaxed">{feature}</span>
                       </div>
                     ))}
                   </div>
+                </div>
 
-                  <div className="pt-6 border-t border-white/20">
-                    <h4 className="font-bold text-3xl mb-1">{t("packages.premium_package")}</h4>
-                    <Button className="w-full mt-6 rounded-xl bg-white text-blue-600 hover:bg-blue-50 border-0 shadow-none">
+                <div className="relative pt-6 border-t border-white/20 mt-auto">
+                  <div className="flex items-end justify-between">
+                    <div>
+                      <p className="text-sm text-blue-100 mb-1">Starting from</p>
+                      <p className="text-3xl font-bold">{t("packages.premium_package")}</p>
+                    </div>
+                    <Button
+                      className="bg-white text-blue-600 hover:bg-blue-50 border-0 rounded-xl font-semibold"
+                      size="lg"
+                    >
                       {t("packages.professional.cta")}
                     </Button>
                   </div>
                 </div>
-              </Card>
+              </div>
             </motion.div>
 
-            {/* Enterprise Package (Full Width on Desktop, Card on Mobile) */}
+            {/* Enterprise Package - Full Width */}
             <motion.div
-              initial={{ opacity: 0, y: 30 }}
+              className="lg:col-span-2"
+              initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: 0.4 }}
-              className="snap-center flex-shrink-0 w-[85vw] md:w-auto md:col-span-2 lg:col-span-3 h-full"
+              transition={{ duration: 0.6, delay: 0.2 }}
             >
-              <Card className="h-full border-0 shadow-none hover:shadow-none transition-all duration-500 bg-white dark:bg-slate-950 rounded-[2rem] overflow-hidden group relative">
-                <div className="absolute top-0 right-0 w-64 h-64 bg-slate-50 dark:bg-slate-900 rounded-full blur-3xl -mr-16 -mt-16 pointer-events-none"></div>
-                <div className="p-8 md:p-12 flex flex-col md:flex-row items-center gap-8 md:gap-16 relative z-10 h-full">
-                  <div className="flex-1 text-center md:text-left space-y-4">
-                    <h3 className="text-3xl md:text-4xl font-bold text-slate-900 dark:text-slate-100">{t("packages.enterprise.title")}</h3>
-                    <p className="text-lg text-slate-500 dark:text-slate-400 font-medium">{t("packages.enterprise.subtitle")}</p>
-                    <p className="text-slate-600 dark:text-slate-400 leading-relaxed max-w-xl">
+              <div className="bg-slate-50 dark:bg-slate-900 rounded-2xl p-8 lg:p-10 border border-slate-200 dark:border-slate-800">
+                <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
+                  <div>
+                    <div className="flex items-center gap-4 mb-6">
+                      <div className="w-14 h-14 rounded-xl bg-gradient-to-br from-indigo-500 to-indigo-600 flex items-center justify-center text-3xl">
+                        🚀
+                      </div>
+                      <div>
+                        <h3 className="text-2xl lg:text-3xl font-bold text-slate-900 dark:text-slate-100">
+                          {t("packages.enterprise.title")}
+                        </h3>
+                        <p className="text-slate-500 dark:text-slate-400">
+                          {t("packages.enterprise.subtitle")}
+                        </p>
+                      </div>
+                    </div>
+                    <p className="text-slate-600 dark:text-slate-400 leading-relaxed mb-8">
                       {t("packages.enterprise.desc")}
                     </p>
+                    <Button
+                      className="bg-gradient-to-r from-indigo-600 to-indigo-700 hover:from-indigo-700 hover:to-indigo-800 text-white border-0 rounded-xl"
+                      size="lg"
+                    >
+                      {t("packages.enterprise.cta")}
+                    </Button>
                   </div>
 
-                  <div className="flex-1 w-full md:w-auto">
-                    <div className="bg-slate-50 dark:bg-slate-900 rounded-2xl p-6 border border-slate-100 dark:border-slate-800 h-full">
-                      <ul className="grid sm:grid-cols-2 gap-4 mb-8">
-                        {(t("packages.enterprise.features", { returnObjects: true }) as string[]).map((feature, i) => (
-                          <li key={i} className="flex items-center gap-3 text-sm text-slate-700 dark:text-slate-300">
-                            <svg className="w-5 h-5 text-purple-500 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
-                            {feature}
-                          </li>
-                        ))}
-                      </ul>
-                      <Button size="xl" className="w-full rounded-xl bg-slate-900 dark:bg-slate-800 hover:bg-purple-600 dark:hover:bg-purple-600 text-white border-0 transition-colors shadow-none">
-                        {t("packages.enterprise.cta")}
-                      </Button>
-                    </div>
+                  <div className="grid grid-cols-2 gap-4">
+                    {(t("packages.enterprise.features", { returnObjects: true }) as string[]).map((feature, i) => (
+                      <div key={i} className="flex items-start gap-3 p-4 bg-white dark:bg-slate-950 rounded-xl border border-slate-200 dark:border-slate-800">
+                        <svg className="w-5 h-5 text-indigo-600 dark:text-indigo-400 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7" />
+                        </svg>
+                        <span className="text-sm text-slate-700 dark:text-slate-300 leading-snug">{feature}</span>
+                      </div>
+                    ))}
                   </div>
                 </div>
-              </Card>
+              </div>
             </motion.div>
           </div>
         </div>
-      </section >
+      </section>
 
       {/* YOUTUBE SECTION */}
-      < section className="bg-white dark:bg-slate-950 py-24 lg:py-32 overflow-hidden" >
+      <section className="bg-white dark:bg-slate-950 py-24 lg:py-32 overflow-hidden">
         <div className="container mx-auto px-4 md:px-6">
           <div className="text-center max-w-3xl mx-auto space-y-6 mb-16">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-600 dark:bg-blue-900/30 border-2 border-blue-700 dark:border-blue-700 text-white dark:text-blue-200 text-xs font-bold tracking-wide uppercase">
@@ -488,55 +547,186 @@ const Landing: React.FC = () => {
             </a>
           </div>
         </div>
-      </section >
+      </section>
 
       {/* HOW IT WORKS SECTION */}
-      < section className="bg-slate-50 dark:bg-slate-900 py-24 lg:py-32" >
-        <div className="container mx-auto px-4 md:px-6 space-y-20">
-          <div className="text-center max-w-3xl mx-auto space-y-6">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-600 dark:bg-blue-900/30 border-2 border-blue-700 dark:border-blue-700 text-white dark:text-blue-200 text-xs font-bold tracking-wide uppercase">
+
+      <section className="bg-slate-50 dark:bg-slate-900 py-24 lg:py-32 relative overflow-hidden">
+        {/* Background Elements */}
+        <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-[0.02] dark:opacity-[0.03]"></div>
+        <div className="absolute top-1/4 left-0 w-72 h-72 bg-blue-500/5 rounded-full blur-3xl"></div>
+        <div className="absolute bottom-1/4 right-0 w-72 h-72 bg-indigo-500/5 rounded-full blur-3xl"></div>
+
+        <div className="container mx-auto px-4 md:px-6 relative z-10">
+          {/* Header */}
+          <motion.div
+            className="text-center max-w-3xl mx-auto space-y-6 mb-20"
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+          >
+            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-blue-600 to-indigo-600 text-white text-xs font-bold tracking-wide uppercase shadow-lg shadow-blue-500/30">
+              <span className="w-2 h-2 rounded-full bg-white animate-pulse"></span>
               {t("how_it_works.badge")}
             </div>
-            <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-slate-900 dark:text-slate-50">
+            <h2 className="text-4xl md:text-5xl lg:text-6xl font-extrabold text-slate-900 dark:text-slate-50 leading-tight">
               {t("how_it_works.title")}
             </h2>
-            <p className="text-lg text-slate-600 dark:text-slate-300">
+            <p className="text-lg text-slate-600 dark:text-slate-400 max-w-2xl mx-auto">
               {t("how_it_works.subtitle")}
             </p>
-          </div>
+          </motion.div>
 
-          <div className="flex overflow-x-auto snap-x snap-mandatory gap-6 pb-8 -mx-4 px-4 md:grid md:grid-cols-2 lg:grid-cols-4 md:gap-8 md:pb-0 md:mx-0 md:px-0 md:overflow-visible scrollbar-hide relative">
-            {/* Connecting Line (Desktop) */}
-            <div className="hidden lg:block absolute top-12 left-0 w-full h-0.5 bg-slate-200 dark:bg-slate-800 -z-0" />
-            {/* Connecting Line (Mobile) */}
-            <div className="block lg:hidden absolute top-0 left-1/2 w-0.5 h-full bg-slate-200 dark:bg-slate-800 -z-0 -translate-x-1/2" />
-
-            {(t("how_it_works.steps", { returnObjects: true }) as any[]).map((item, index) => (
-              <motion.div
-                key={index}
-                className="relative z-10 bg-white dark:bg-slate-950 p-8 rounded-[2rem] border border-slate-100 dark:border-slate-800 shadow-none dark:shadow-none flex flex-col items-center text-center group hover:-translate-y-2 transition-transform duration-300 snap-center flex-shrink-0 w-[85vw] md:w-auto h-full"
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
+          {/* Steps Grid */}
+          <div className="relative max-w-6xl mx-auto">
+            {/* Animated Connecting Line - Desktop */}
+            <svg className="hidden lg:block absolute top-24 left-0 w-full h-2 -z-0" style={{ height: '2px' }}>
+              <motion.line
+                x1="12.5%"
+                y1="1"
+                x2="87.5%"
+                y2="1"
+                stroke="currentColor"
+                strokeWidth="2"
+                className="text-slate-200 dark:text-slate-700"
+                initial={{ pathLength: 0 }}
+                whileInView={{ pathLength: 1 }}
                 viewport={{ once: true }}
-                transition={{ delay: index * 0.1 }}
+                transition={{ duration: 1.5, ease: "easeInOut" }}
+              />
+              <motion.line
+                x1="12.5%"
+                y1="1"
+                x2="87.5%"
+                y2="1"
+                stroke="url(#gradient)"
+                strokeWidth="2"
+                strokeDasharray="8 8"
+                initial={{ pathLength: 0, opacity: 0 }}
+                whileInView={{ pathLength: 1, opacity: 1 }}
+                viewport={{ once: true }}
+                transition={{ duration: 1.5, delay: 0.3, ease: "easeInOut" }}
+              />
+              <defs>
+                <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stopColor="#3b82f6" />
+                  <stop offset="50%" stopColor="#6366f1" />
+                  <stop offset="100%" stopColor="#3b82f6" />
+                </linearGradient>
+              </defs>
+            </svg>
+
+            {/* Steps */}
+            <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+              {(t("how_it_works.steps", { returnObjects: true }) as any[]).map((item, index) => (
+                <motion.div
+                  key={index}
+                  className="relative group"
+                  initial={{ opacity: 0, y: 30 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.5, delay: index * 0.15 }}
+                >
+                  {/* Card */}
+                  <div className="relative h-full bg-white dark:bg-slate-950 rounded-3xl border-2 border-slate-200 dark:border-slate-800 p-8 hover:border-blue-500 dark:hover:border-blue-500 transition-all duration-500 hover:shadow-2xl hover:shadow-blue-500/20 hover:-translate-y-2">
+                    {/* Gradient Overlay */}
+                    <div className="absolute inset-0 bg-gradient-to-br from-blue-500/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 rounded-3xl"></div>
+
+                    {/* Content */}
+                    <div className="relative space-y-6 flex flex-col items-center text-center">
+                      {/* Number Badge */}
+                      <div className="relative">
+                        <motion.div
+                          className="w-20 h-20 rounded-2xl bg-gradient-to-br from-blue-600 to-indigo-600 text-white flex items-center justify-center text-3xl font-bold shadow-lg shadow-blue-500/30"
+                          whileHover={{ scale: 1.1, rotate: 5 }}
+                          transition={{ type: "spring", stiffness: 300 }}
+                        >
+                          {index + 1}
+                        </motion.div>
+
+                        {/* Animated Ring */}
+                        <motion.div
+                          className="absolute inset-0 rounded-2xl border-2 border-blue-500"
+                          initial={{ scale: 1, opacity: 0 }}
+                          whileInView={{ scale: 1.3, opacity: 0 }}
+                          viewport={{ once: true }}
+                          transition={{ duration: 1.5, delay: index * 0.15 + 0.5, repeat: Infinity, repeatDelay: 2 }}
+                        />
+                      </div>
+
+                      {/* Title */}
+                      <h3 className="text-xl font-bold text-slate-900 dark:text-slate-50 leading-tight">
+                        {item.title}
+                      </h3>
+
+                      {/* Description */}
+                      <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                        {item.desc}
+                      </p>
+
+                      {/* Decorative Arrow (except last item) */}
+                      {index < 3 && (
+                        <motion.div
+                          className="hidden lg:block absolute -right-12 top-8 text-blue-500/30"
+                          initial={{ x: -10, opacity: 0 }}
+                          whileInView={{ x: 0, opacity: 1 }}
+                          viewport={{ once: true }}
+                          transition={{ duration: 0.5, delay: index * 0.15 + 0.8 }}
+                        >
+                          <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                          </svg>
+                        </motion.div>
+                      )}
+                    </div>
+                  </div>
+
+                  {/* Floating Particles */}
+                  <motion.div
+                    className="absolute -top-2 -right-2 w-4 h-4 bg-blue-500 rounded-full opacity-0 group-hover:opacity-100"
+                    animate={{ y: [0, -10, 0] }}
+                    transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
+                  />
+                  <motion.div
+                    className="absolute -bottom-2 -left-2 w-3 h-3 bg-indigo-500 rounded-full opacity-0 group-hover:opacity-100"
+                    animate={{ y: [0, 10, 0] }}
+                    transition={{ duration: 2.5, repeat: Infinity, ease: "easeInOut" }}
+                  />
+                </motion.div>
+              ))}
+            </div>
+
+            {/* Bottom CTA */}
+            <motion.div
+              className="mt-16 text-center"
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6, delay: 0.8 }}
+            >
+              <p className="text-slate-600 dark:text-slate-400 mb-6">
+                Ready to get started? Let's make it happen!
+              </p>
+              <Button
+                size="xl"
+                className="rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white border-0 shadow-lg shadow-blue-500/30 hover:shadow-xl hover:shadow-blue-500/40 transition-all duration-300 px-8"
+                href="#contact"
               >
-                <div className="w-20 h-20 rounded-2xl bg-blue-600 text-white flex items-center justify-center text-3xl font-bold mb-6 shadow-none group-hover:scale-110 transition-transform">
-                  {index + 1}
-                </div>
-                <h3 className="text-xl font-bold text-slate-900 dark:text-slate-50 mb-3">
-                  {item.title}
-                </h3>
-                <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
-                  {item.desc}
-                </p>
-              </motion.div>
-            ))}
+                <span className="flex items-center gap-2">
+                  Get Started Now
+                  <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                  </svg>
+                </span>
+              </Button>
+            </motion.div>
           </div>
         </div>
-      </section >
+      </section>
 
       {/* PROCESS SECTION */}
-      < section className="bg-white dark:bg-slate-950 py-24 lg:py-32 relative overflow-hidden" >
+      <section className="bg-white dark:bg-slate-950 py-24 lg:py-32 relative overflow-hidden">
         <div className="container mx-auto px-4 md:px-6 relative z-10">
           <div className="text-center max-w-3xl mx-auto space-y-6 mb-20">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-600 dark:bg-blue-900/30 border-2 border-blue-700 dark:border-blue-700 text-white dark:text-blue-200 text-xs font-bold tracking-wide uppercase">
@@ -586,10 +776,10 @@ const Landing: React.FC = () => {
             </div>
           </div>
         </div>
-      </section >
+      </section>
 
       {/* WHY CHOOSE SECTION */}
-      < section className="bg-slate-50 dark:bg-slate-900 py-24 lg:py-32" >
+      <section className="bg-slate-50 dark:bg-slate-900 py-24 lg:py-32">
         <div className="container mx-auto px-4 md:px-6">
           <div className="text-center max-w-3xl mx-auto space-y-6 mb-16">
             <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-slate-900 dark:text-slate-50">
@@ -635,10 +825,10 @@ const Landing: React.FC = () => {
             ))}
           </div>
         </div>
-      </section >
+      </section>
 
       {/* FAQ SECTION */}
-      < section id="faq" className="bg-white dark:bg-slate-950 py-24 lg:py-32" >
+      <section id="faq" className="bg-white dark:bg-slate-950 py-24 lg:py-32">
         <div className="container mx-auto px-4 md:px-6">
           <div className="text-center max-w-3xl mx-auto space-y-6 mb-16">
             <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-slate-900 dark:text-slate-50">
@@ -666,10 +856,10 @@ const Landing: React.FC = () => {
             </Accordion>
           </div>
         </div>
-      </section >
+      </section>
 
       {/* CONTACT SECTION */}
-      < section id="contact" className="bg-slate-50 dark:bg-slate-900 py-24 lg:py-32 relative" >
+      <section id="contact" className="bg-slate-50 dark:bg-slate-900 py-24 lg:py-32 relative">
         <div className="container mx-auto px-4 md:px-6">
           <div className="grid lg:grid-cols-2 gap-16">
             <div className="space-y-8">
@@ -776,10 +966,10 @@ const Landing: React.FC = () => {
             </div>
           </div>
         </div>
-      </section >
+      </section>
 
       {/* NEWSLETTER SECTION */}
-      < section className="py-24 lg:py-32 relative overflow-hidden" >
+      <section className="py-24 lg:py-32 relative overflow-hidden">
         <div className="absolute inset-0 bg-slate-50 dark:bg-slate-950"></div>
         <div className="container mx-auto px-4 md:px-6 relative z-10">
           <div className="relative rounded-[3rem] overflow-hidden bg-blue-600 dark:bg-blue-900 shadow-none">
@@ -821,7 +1011,7 @@ const Landing: React.FC = () => {
             </div>
           </div>
         </div>
-      </section >
+      </section>
 
       {/* LATEST ARTICLES SECTION */}
       <section className="bg-slate-50 dark:bg-slate-900 py-24 lg:py-32 relative">
@@ -855,7 +1045,7 @@ const Landing: React.FC = () => {
       </section>
 
       {/* FOOTER SECTION */}
-      < Footer />
+      <Footer />
 
       <ChatWidget />
 
@@ -864,7 +1054,7 @@ const Landing: React.FC = () => {
         onClose={() => setActiveVideoId(null)}
         videoId={activeVideoId || ""}
       />
-    </div >
+    </div>
   );
 };
 

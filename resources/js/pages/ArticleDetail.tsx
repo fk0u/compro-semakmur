@@ -110,7 +110,7 @@ const ArticleDetail: React.FC<ArticleDetailProps> = ({ article, relatedArticles 
 
             <Navbar theme={theme} toggleTheme={toggleTheme} />
 
-            <main className="pt-20">
+            <main className="pt-0">
                 {/* Hero Section */}
                 <div className="relative h-[60vh] min-h-[400px] w-full overflow-hidden">
                     <div className="absolute inset-0 bg-slate-900/40 z-10" />
