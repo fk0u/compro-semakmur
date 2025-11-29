@@ -13,7 +13,9 @@ export default {
   theme: {
     extend: {
       colors: {
-        primary: "#2563EB",
+        primary: "#2383F4",
+        "semakmur-green": "#42D0A3",
+        "semakmur-blue": "#2383F4",
       },
       container: {
         center: true,

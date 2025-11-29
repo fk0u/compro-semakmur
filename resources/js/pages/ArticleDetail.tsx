@@ -19,7 +19,7 @@ interface Article {
     date: string;
     author: string;
     category: string;
-    source: "semakmur" | "dppgpei";
+    source: "semakmur";
     reading_time: number;
 }
 

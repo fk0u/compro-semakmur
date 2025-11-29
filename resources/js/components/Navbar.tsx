@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { useTranslation } from "react-i18next";
 import ThemeToggle from "./ThemeToggle";
 import LanguageToggle from "./LanguageToggle";
+import MobileMenu from "./MobileMenu";
 
 interface NavbarProps {
     theme: "light" | "dark";
@@ -24,7 +25,7 @@ const Navbar: React.FC<NavbarProps> = ({ theme, toggleTheme }) => {
             <div className="container mx-auto px-4 md:px-6 flex items-center justify-between h-20">
                 <a href="/" className="flex items-center gap-3 group relative z-50">
                     <img
-                        src="/images/semakmur/logo/logoType.png"
+                        src={theme === 'dark' ? "/images/semakmur/logo/logoType_DarkMode.png" : "/images/semakmur/logo/logoType.png"}
                         alt="Semakmur Logo"
                         className="h-8 md:h-10 w-auto transition-transform group-hover:scale-105"
                     />
@@ -61,10 +62,10 @@ const Navbar: React.FC<NavbarProps> = ({ theme, toggleTheme }) => {
                         <ThemeToggle theme={theme} toggleTheme={toggleTheme} />
                         <Button
                             size="sm"
-                            className="rounded-full px-6 bg-blue-600 hover:bg-blue-700 transition-all transform hover:-translate-y-0.5"
+                            className="rounded-full px-6 bg-gradient-to-br from-[#2383F4] to-[#42D0A3] hover:shadow-lg hover:shadow-[#2383F4]/30 border-0 transition-all transform hover:-translate-y-0.5"
                             href="https://semakmur.com/"
                         >
-                            Buka Semakmur
+                            {t("nav.open_semakmur")}
                         </Button>
                     </div>
                 </div>
@@ -94,68 +95,14 @@ const Navbar: React.FC<NavbarProps> = ({ theme, toggleTheme }) => {
             </div>
 
             {/* Mobile Menu Overlay */}
-            <AnimatePresence>
-                {isMobileMenuOpen && (
-                    <motion.div
-                        initial={{ opacity: 0, y: -20 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        exit={{ opacity: 0, y: -20 }}
-                        className="absolute top-0 left-0 w-full h-screen bg-white dark:bg-slate-950 pt-24 px-6 flex flex-col gap-8 md:hidden z-40"
-                    >
-                        <nav className="flex flex-col gap-6 text-lg font-medium text-center">
-                            {["about", "services", "faq", "contact"].map((item) => (
-                                <a
-                                    key={item}
-                                    href={`/#${item}`}
-                                    onClick={() => setIsMobileMenuOpen(false)}
-                                    className="text-slate-900 dark:text-slate-100 py-2 border-b border-slate-100 dark:border-slate-800"
-                                >
-                                    {t(`nav.${item}`)}
-                                </a>
-                            ))}
-                            <Link
-                                href="/articles"
-                                onClick={() => setIsMobileMenuOpen(false)}
-                                className="text-slate-900 dark:text-slate-100 py-2 border-b border-slate-100 dark:border-slate-800"
-                            >
-                                {t("nav.articles")}
-                            </Link>
-                        </nav>
-
-                        <div className="flex flex-col gap-6 items-center mt-4">
-                            <div className="flex items-center gap-4 p-2 rounded-full bg-slate-100 dark:bg-slate-800">
-                                <button
-                                    onClick={() => changeLanguage("id")}
-                                    className={`px-6 py-2 rounded-full text-sm font-bold transition-all ${i18n.language === 'id' ? 'bg-white dark:bg-slate-700 text-blue-600 shadow-sm' : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'}`}
-                                >
-                                    ID
-                                </button>
-                                <button
-                                    onClick={() => changeLanguage("en")}
-                                    className={`px-6 py-2 rounded-full text-sm font-bold transition-all ${i18n.language === 'en' ? 'bg-white dark:bg-slate-700 text-blue-600 shadow-sm' : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200'}`}
-                                >
-                                    EN
-                                </button>
-                            </div>
-
-                            <div className="flex items-center gap-4">
-                                <span className="text-sm font-medium text-slate-600 dark:text-slate-300">{t("nav.theme_mode")}</span>
-                                <ThemeToggle theme={theme} toggleTheme={toggleTheme} />
-                            </div>
-                        </div>
-
-                        <Button
-                            size="lg"
-                            color="blue"
-                            className="rounded-xl w-full mt-4"
-                            href="/#contact"
-                            onClick={() => setIsMobileMenuOpen(false)}
-                        >
-                            {t("hero.cta_primary")}
-                        </Button>
-                    </motion.div>
-                )}
-            </AnimatePresence>
+            <MobileMenu
+                isOpen={isMobileMenuOpen}
+                onClose={() => setIsMobileMenuOpen(false)}
+                theme={theme}
+                toggleTheme={toggleTheme}
+                changeLanguage={changeLanguage}
+                currentLanguage={i18n.language}
+            />
         </header>
     );
 };

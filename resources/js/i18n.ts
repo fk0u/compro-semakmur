@@ -13,6 +13,7 @@ const resources = {
                 articles: "Articles",
                 login: "Login",
                 theme_mode: "Appearance Mode",
+                open_semakmur: "Open Semakmur",
             },
             hero: {
                 badge: "Leading Export Marketplace in Indonesia",
@@ -21,6 +22,8 @@ const resources = {
                 cta_primary: "Start Exporting",
                 cta_secondary: "Learn More",
                 app_available: "Available on",
+                get_it_on: "Get it on",
+                download_on: "Download on the",
             },
             stats: {
                 founded: "GPEI Year Founded",
@@ -73,6 +76,8 @@ const resources = {
                 free: "Free",
                 premium_package: "Premium Package",
                 full_features: "FULL FEATURES",
+                recommended: "RECOMMENDED",
+                starting_from: "Starting from",
             },
             youtube: {
                 badge: "Video Gallery",
@@ -90,6 +95,8 @@ const resources = {
                     { title: "Get Mentored", desc: "GPEI experts will help prepare export documents and strategy." },
                     { title: "Sell Globally", desc: "Start selling to international buyers and grow your business." },
                 ],
+                cta_text: "Ready to get started? Let's make it happen!",
+                cta_button: "Get Started Now",
             },
             process: {
                 badge: "Mentoring Process",
@@ -128,6 +135,7 @@ const resources = {
                         icon: "🤝",
                     },
                 ],
+                hover_details: "Hover for details",
             },
             newsletter: {
                 action: "Join Our Newsletter",
@@ -173,6 +181,19 @@ const resources = {
                 },
                 rights: "© 2025 Semakmur. All rights reserved.",
                 powered_by: "Powered by PT. Semakmur Trading",
+                services: "Services",
+                features: "Platform Features",
+                packages: "Export Packages",
+                how_to_join: "How to Join",
+                process: "Mentoring Process",
+                faq: "FAQ",
+                company: "Company",
+                about_us: "About Us",
+                contact_us: "Contact Us",
+                terms: "Terms & Conditions",
+                privacy: "Privacy Policy",
+                partnership: "Partnership",
+                contact: "Contact",
             },
             fab: {
                 messages: ["Free Consultation", "Contact Us", "Ready to Help", "Need Help?", "Any Questions?", "Chat Now!"],
@@ -181,6 +202,12 @@ const resources = {
                 cta_sima: "Ask SIMA (AI)",
                 team: "Semakmur Team",
                 status: "Online • Ready to help",
+                error_api: "Sorry, I cannot process your request at this moment.",
+                error_generic: "Sorry, an error occurred. Please try again or contact us via WhatsApp.",
+                choose_method: "Choose your preferred support method:",
+                chat_ai: "Automated Chat with AI",
+                contact_team: "Contact our team directly",
+                placeholder: "Type a message...",
             },
             error: {
                 title: {
@@ -267,6 +294,7 @@ const resources = {
                 articles: "Artikel",
                 login: "Masuk",
                 theme_mode: "Mode Tampilan",
+                open_semakmur: "Buka Semakmur",
             },
             hero: {
                 badge: "Marketplace Ekspor Terdepan di Indonesia",
@@ -275,6 +303,8 @@ const resources = {
                 cta_primary: "Mulai Ekspor",
                 cta_secondary: "Pelajari Lebih Lanjut",
                 app_available: "Aplikasi Tersedia di",
+                get_it_on: "Temukan di",
+                download_on: "Download di",
             },
             stats: {
                 founded: "Tahun Berdirinya GPEI",
@@ -327,6 +357,8 @@ const resources = {
                 free: "Gratis",
                 premium_package: "Paket Premium",
                 full_features: "FITUR LENGKAP",
+                recommended: "DIREKOMENDASIKAN",
+                starting_from: "Mulai dari",
             },
             youtube: {
                 badge: "Galeri Video",
@@ -344,6 +376,8 @@ const resources = {
                     { title: "Dapatkan Pendampingan", desc: "Tim ahli GPEI akan membantu Anda mempersiapkan dokumen ekspor, sertifikasi, dan strategi pemasaran internasional." },
                     { title: "Jual ke Pasar Global", desc: "Mulai menjual produk Indonesia ke pembeli internasional dan kembangkan bisnis ekspor Anda bersama kami." },
                 ],
+                cta_text: "Siap untuk memulai? Mari kita wujudkan!",
+                cta_button: "Mulai Sekarang",
             },
             process: {
                 badge: "Proses Pendampingan",
@@ -382,6 +416,7 @@ const resources = {
                         icon: "🤝",
                     },
                 ],
+                hover_details: "Arahkan kursor untuk detail",
             },
             newsletter: {
                 action: "Bergabung dengan Kami",
@@ -459,6 +494,19 @@ const resources = {
                 },
                 rights: "© 2025 Semakmur. All rights reserved.",
                 powered_by: "Powered by PT. Semakmur Trading",
+                services: "Layanan",
+                features: "Fitur Platform",
+                packages: "Paket Ekspor",
+                how_to_join: "Cara Bergabung",
+                process: "Proses Pendampingan",
+                faq: "FAQ",
+                company: "Perusahaan",
+                about_us: "Tentang Kami",
+                contact_us: "Hubungi Kami",
+                terms: "Syarat & Ketentuan",
+                privacy: "Kebijakan Privasi",
+                partnership: "Kemitraan",
+                contact: "Kontak",
             },
             fab: {
                 messages: ["Konsultasi Gratis", "Hubungi Kami", "Siap Membantu", "Butuh Bantuan?", "Ada Pertanyaan?", "Chat Sekarang!"],
@@ -467,6 +515,12 @@ const resources = {
                 cta_sima: "Tanya SIMA (AI)",
                 team: "Tim Semakmur",
                 status: "Online • Siap membantu",
+                error_api: "Maaf, saya tidak dapat memproses permintaan Anda saat ini.",
+                error_generic: "Maaf, terjadi kesalahan. Silakan coba lagi atau hubungi kami via WhatsApp.",
+                choose_method: "Pilih metode bantuan yang Anda inginkan:",
+                chat_ai: "Chat otomatis dengan AI",
+                contact_team: "Hubungi tim kami langsung",
+                placeholder: "Ketik pesan...",
             },
             error: {
                 title: {

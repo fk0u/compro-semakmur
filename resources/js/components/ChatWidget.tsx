@@ -138,7 +138,7 @@ const ChatWidget = () => {
             }
 
             const data = await response.json();
-            const botResponse = data.choices?.[0]?.message?.content || "Maaf, saya tidak dapat memproses permintaan Anda saat ini.";
+            const botResponse = data.choices?.[0]?.message?.content || t("fab.error_api");
 
             const newBotMsg: Message = {
                 id: (Date.now() + 1).toString(),
@@ -151,7 +151,7 @@ const ChatWidget = () => {
             console.error("AI API Error:", error);
             const errorMsg: Message = {
                 id: (Date.now() + 1).toString(),
-                text: "Maaf, terjadi kesalahan. Silakan coba lagi atau hubungi kami via WhatsApp.",
+                text: t("fab.error_generic"),
                 sender: "bot",
                 timestamp: new Date(),
             };
@@ -179,7 +179,7 @@ const ChatWidget = () => {
                         style={{ maxHeight: "600px", height: activeMode === "chat" ? "500px" : "auto" }}
                     >
                         {/* Header */}
-                        <div className="bg-gradient-to-r from-blue-600 to-blue-700 p-4 flex items-center justify-between shrink-0">
+                        <div className="bg-gradient-to-br from-[#2383F4] to-[#42D0A3] p-4 flex items-center justify-between shrink-0">
                             <div className="flex items-center gap-3">
                                 <div className="relative">
                                     <div className="w-10 h-10 rounded-full bg-white/10 p-0.5 border border-white/20">
@@ -211,7 +211,7 @@ const ChatWidget = () => {
                                             {t("fab.greeting")}
                                         </h3>
                                         <p className="text-sm text-slate-500 dark:text-slate-400">
-                                            Pilih metode bantuan yang Anda inginkan:
+                                            {t("fab.choose_method")}
                                         </p>
                                     </div>
 
@@ -225,7 +225,7 @@ const ChatWidget = () => {
                                             </div>
                                             <div>
                                                 <div className="font-bold text-slate-900 dark:text-slate-100">{t("fab.cta_sima")}</div>
-                                                <div className="text-xs text-slate-500 dark:text-slate-400">Chat otomatis dengan AI</div>
+                                                <div className="text-xs text-slate-500 dark:text-slate-400">{t("fab.chat_ai")}</div>
                                             </div>
                                             <svg className="w-5 h-5 text-slate-300 group-hover:text-blue-500 ml-auto transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 5l7 7-7 7" /></svg>
                                         </button>
@@ -241,7 +241,7 @@ const ChatWidget = () => {
                                             </div>
                                             <div>
                                                 <div className="font-bold text-slate-900 dark:text-slate-100">{t("fab.cta")}</div>
-                                                <div className="text-xs text-slate-500 dark:text-slate-400">Hubungi tim kami langsung</div>
+                                                <div className="text-xs text-slate-500 dark:text-slate-400">{t("fab.contact_team")}</div>
                                             </div>
                                             <svg className="w-5 h-5 text-slate-300 group-hover:text-green-500 ml-auto transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 5l7 7-7 7" /></svg>
                                         </a>
@@ -258,7 +258,7 @@ const ChatWidget = () => {
                                             >
                                                 <div
                                                     className={`max-w-[80%] p-3 rounded-2xl text-sm ${msg.sender === "user"
-                                                        ? "bg-blue-600 text-white rounded-tr-none"
+                                                        ? "bg-gradient-to-br from-[#2383F4] to-[#42D0A3] text-white rounded-tr-none shadow-md shadow-blue-500/20"
                                                         : "bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 rounded-tl-none shadow-sm"
                                                         }`}
                                                 >
@@ -292,13 +292,13 @@ const ChatWidget = () => {
                                                 type="text"
                                                 value={inputValue}
                                                 onChange={(e) => setInputValue(e.target.value)}
-                                                placeholder="Ketik pesan..."
+                                                placeholder={t("fab.placeholder")}
                                                 className="w-full pl-4 pr-12 py-3 rounded-xl bg-slate-100 dark:bg-slate-900 border-0 focus:ring-2 focus:ring-blue-500 text-sm text-slate-900 dark:text-slate-100 placeholder:text-slate-400"
                                             />
                                             <button
                                                 type="submit"
                                                 disabled={!inputValue.trim() || isTyping}
-                                                className="absolute right-2 top-1/2 -translate-y-1/2 p-1.5 rounded-lg bg-blue-600 text-white disabled:opacity-50 disabled:cursor-not-allowed hover:bg-blue-700 transition-colors"
+                                                className="absolute right-2 top-1/2 -translate-y-1/2 p-1.5 rounded-lg bg-gradient-to-br from-[#2383F4] to-[#42D0A3] text-white disabled:opacity-50 disabled:cursor-not-allowed hover:shadow-lg hover:shadow-blue-500/30 transition-all"
                                             >
                                                 <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" /></svg>
                                             </button>
@@ -329,7 +329,7 @@ const ChatWidget = () => {
 
                 <button
                     onClick={toggleOpen}
-                    className="w-14 h-14 rounded-full bg-blue-600 hover:bg-blue-700 text-white shadow-lg hover:shadow-xl flex items-center justify-center transition-all hover:scale-110 active:scale-95 overflow-hidden p-0.5 border-2 border-white dark:border-slate-800"
+                    className="w-14 h-14 rounded-full bg-gradient-to-br from-[#2383F4] to-[#42D0A3] text-white shadow-lg hover:shadow-xl hover:shadow-[#2383F4]/30 flex items-center justify-center transition-all hover:scale-110 active:scale-95 overflow-hidden p-0.5 border-2 border-white dark:border-slate-800"
                 >
                     {isOpen ? (
                         <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12" /></svg>
