@@ -14,14 +14,28 @@ interface NavbarProps {
 
 const Navbar: React.FC<NavbarProps> = ({ theme, toggleTheme }) => {
     const { t, i18n } = useTranslation();
+    const [isScrolled, setIsScrolled] = useState(false);
     const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
     const changeLanguage = (lng: string) => {
         i18n.changeLanguage(lng);
     };
 
+    React.useEffect(() => {
+        const handleScroll = () => {
+            setIsScrolled(window.scrollY > 20);
+        };
+        window.addEventListener("scroll", handleScroll);
+        return () => window.removeEventListener("scroll", handleScroll);
+    }, []);
+
     return (
-        <header className="border-b bg-white/80 dark:bg-slate-900/80 backdrop-blur sticky top-0 z-50 dark:border-slate-800 transition-all duration-300">
+        <header
+            className={`fixed top-0 w-full z-50 transition-all duration-300 ${isScrolled
+                ? "bg-white/80 dark:bg-slate-900/80 backdrop-blur-md shadow-sm border-b dark:border-slate-800 py-2"
+                : "bg-transparent border-b border-transparent py-4"
+                }`}
+        >
             <div className="container mx-auto px-4 md:px-6 flex items-center justify-between h-20">
                 <a href="/" className="flex items-center gap-3 group relative z-50">
                     <img

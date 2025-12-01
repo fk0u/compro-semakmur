@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { Head, useForm, usePage, Link } from "@inertiajs/react";
-import { Button, Card, Accordion, AccordionPanel, AccordionTitle, AccordionContent } from "flowbite-react";
+import { Button, Card } from "flowbite-react";
 import { motion, AnimatePresence, useInView, animate } from "framer-motion";
 import type { Variants } from "framer-motion";
 import { useTranslation } from "react-i18next";
@@ -15,6 +15,7 @@ import ChatWidget from "@/components/ChatWidget";
 import ArticleCard from "@/components/ArticleCard";
 import SectionBadge from "@/components/SectionBadge";
 import FlipCard from "@/components/FlipCard";
+import FAQSection from "@/components/FAQSection";
 import "./../i18n";
 
 declare var route: any;
@@ -146,7 +147,7 @@ const Landing: React.FC = () => {
       <Navbar theme={theme} toggleTheme={toggleTheme} />
 
       {/* HERO SECTION */}
-      <section className="relative overflow-hidden bg-gradient-to-b from-slate-50 via-white to-slate-100 dark:from-slate-950 dark:via-slate-900 dark:to-slate-950 pt-12 pb-20 lg:pt-24 lg:pb-40">
+      <section className="relative overflow-hidden bg-gradient-to-b from-slate-50 via-white to-slate-100 dark:from-slate-950 dark:via-slate-900 dark:to-slate-950 pt-32 pb-20 lg:pt-40 lg:pb-40">
         {/* ... (Hero content unchanged) ... */}
         <div className="absolute top-0 left-0 w-full h-full overflow-hidden z-0 pointer-events-none">
           <div className="absolute top-[-10%] right-[-5%] w-[300px] md:w-[500px] h-[300px] md:h-[500px] bg-blue-500/10 rounded-full blur-3xl mix-blend-multiply dark:mix-blend-screen" />
@@ -308,7 +309,7 @@ const Landing: React.FC = () => {
                 </div>
                 {/* Decorative Icon */}
                 <div className="absolute -bottom-4 -right-4 opacity-10">
-                  <img src="/images/semakmur/maskot_sima/sima-senang.png" alt="Mascot" className="w-32 h-32 object-contain" />
+                  <img src="/images/semakmur/maskot_sima/pose-berbangga.png" alt="Mascot" className="w-32 h-32 object-contain" />
                 </div>
               </div>
             </div>
@@ -316,12 +317,12 @@ const Landing: React.FC = () => {
             <div className="grid gap-6">
               <div className="grid sm:grid-cols-2 gap-5">
                 {[
-                  { title: t("about.card_1_title"), desc: t("about.card_1_desc"), icon: "🌍" },
-                  { title: t("about.card_2_title"), desc: t("about.card_2_desc"), icon: "⚖️" },
+                  { title: t("about.card_1_title"), desc: t("about.card_1_desc"), icon: "/images/semakmur/maskot_sima/pose-superman.png" },
+                  { title: t("about.card_2_title"), desc: t("about.card_2_desc"), icon: "/images/semakmur/maskot_sima/pose-sipSayaCatat.png" },
                 ].map((val, i) => (
                   <Card key={i} className="border-0 shadow-none dark:shadow-none bg-white dark:bg-slate-900 hover:-translate-y-1 transition-transform duration-300">
                     <div className="mb-3">
-                      <img src="/images/semakmur/maskot_sima/sima-senang.png" alt="Mascot" className="w-12 h-12 object-contain" />
+                      <img src={val.icon} alt="Mascot" className="w-12 h-12 object-contain" />
                     </div>
                     <h4 className="font-bold text-lg text-slate-900 dark:text-slate-100">{val.title}</h4>
                     <p className="text-sm text-slate-600 dark:text-slate-400">{val.desc}</p>
@@ -331,7 +332,7 @@ const Landing: React.FC = () => {
               <Card className="border-0 shadow-none dark:shadow-none bg-gradient-to-br from-[#2383F4] to-[#42D0A3] text-white overflow-hidden relative">
                 <div className="flex items-center gap-6 relative z-10">
                   <div className="">
-                    <img src="/images/semakmur/maskot_sima/sima-senang.png" alt="Mascot" className="w-16 h-16 object-contain" />
+                    <img src="/images/semakmur/maskot_sima/pose-jempolMantap.png" alt="Mascot" className="w-16 h-16 object-contain" />
                   </div>
                   <div>
                     <h4 className="font-bold text-xl mb-1">{t("about.card_3_title")}</h4>
@@ -389,8 +390,8 @@ const Landing: React.FC = () => {
                       {t("packages.starter.subtitle")}
                     </p>
                   </div>
-                  <div className="w-12 h-12 rounded-xl bg-blue-100 dark:bg-blue-900/30 flex items-center justify-center flex-shrink-0 p-2">
-                    <img src="/images/semakmur/maskot_sima/sima-senang.png" alt="Mascot" className="w-full h-full object-contain" />
+                  <div className="w-16 h-16 rounded-xl bg-blue-100 dark:bg-blue-900/30 flex items-center justify-center flex-shrink-0 p-2">
+                    <img src="/images/semakmur/maskot_sima/pose-checkthisout.png" alt="Mascot" className="w-full h-full object-contain" />
                   </div>
                 </div>
 
@@ -440,8 +441,8 @@ const Landing: React.FC = () => {
                         {t("packages.professional.desc")}
                       </p>
                     </div>
-                    <div className="w-14 h-14 rounded-xl bg-white/20 backdrop-blur-sm flex items-center justify-center flex-shrink-0 ml-4 p-2">
-                      <img src="/images/semakmur/maskot_sima/sima-senang.png" alt="Mascot" className="w-full h-full object-contain" />
+                    <div className="w-20 h-20 rounded-xl bg-white/20 backdrop-blur-sm flex items-center justify-center flex-shrink-0 ml-4 p-2">
+                      <img src="/images/semakmur/maskot_sima/pose-habisbelanja.png" alt="Mascot" className="w-full h-full object-contain" />
                     </div>
                   </div>
 
@@ -486,8 +487,8 @@ const Landing: React.FC = () => {
                 <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
                   <div>
                     <div className="flex items-center gap-4 mb-6">
-                      <div className="w-14 h-14 rounded-xl bg-gradient-to-br from-[#2383F4] to-[#42D0A3] flex items-center justify-center p-2">
-                        <img src="/images/semakmur/maskot_sima/sima-senang.png" alt="Mascot" className="w-full h-full object-contain brightness-0 invert" />
+                      <div className="w-20 h-20 rounded-xl bg-gradient-to-br from-[#2383F4] to-[#42D0A3] flex items-center justify-center p-2">
+                        <img src="/images/semakmur/maskot_sima/pose-berbangga.png" alt="Mascot" className="w-full h-full object-contain" />
                       </div>
                       <div>
                         <h3 className="text-2xl lg:text-3xl font-bold text-slate-900 dark:text-slate-100">
@@ -820,48 +821,29 @@ const Landing: React.FC = () => {
           </div>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
-            {(t("why_choose.items", { returnObjects: true }) as any[]).map((item, index) => (
-              <FlipCard
-                key={index}
-                title={item.title}
-                desc={item.desc}
-                hoverText={t("why_choose.hover_details")}
-              />
-            ))}
+            {(t("why_choose.items", { returnObjects: true }) as any[]).map((item, index) => {
+              const icons = [
+                "/images/semakmur/maskot_sima/pose-superman.png",
+                "/images/semakmur/maskot_sima/pose-jempolMantap.png",
+                "/images/semakmur/maskot_sima/sima-senang.png",
+                "/images/semakmur/maskot_sima/pose-sipSayaCatat.png"
+              ];
+              return (
+                <FlipCard
+                  key={index}
+                  title={item.title}
+                  desc={item.desc}
+                  hoverText={t("why_choose.hover_details")}
+                  icon={icons[index]}
+                />
+              );
+            })}
           </div>
         </div>
       </section>
 
       {/* FAQ SECTION */}
-      <section id="faq" className="bg-white dark:bg-slate-950 py-24 lg:py-32">
-        <div className="container mx-auto px-4 md:px-6">
-          <div className="text-center max-w-3xl mx-auto space-y-6 mb-16">
-            <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-slate-900 dark:text-slate-50">
-              {t("faq.title")}
-            </h2>
-            <p className="text-lg text-slate-600 dark:text-slate-300">
-              {t("faq.subtitle")}
-            </p>
-          </div>
-
-          <div className="max-w-3xl mx-auto">
-            <Accordion collapseAll className="border-none">
-              {(t("faq.items", { returnObjects: true }) as any[]).map((item, index) => (
-                <AccordionPanel key={index}>
-                  <AccordionTitle className="text-lg font-medium text-slate-900 dark:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-900 focus:ring-0">
-                    {item.q}
-                  </AccordionTitle>
-                  <AccordionContent className="bg-slate-50 dark:bg-slate-900 text-slate-600 dark:text-slate-400">
-                    <p className="mb-2">
-                      {item.a}
-                    </p>
-                  </AccordionContent>
-                </AccordionPanel>
-              ))}
-            </Accordion>
-          </div>
-        </div>
-      </section>
+      <FAQSection />
 
       {/* CONTACT SECTION */}
       <section id="contact" className="bg-slate-50 dark:bg-slate-900 py-24 lg:py-32 relative">

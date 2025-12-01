@@ -5,9 +5,10 @@ interface FlipCardProps {
     title: string;
     desc: string;
     hoverText: string;
+    icon?: string;
 }
 
-const FlipCard: React.FC<FlipCardProps> = ({ title, desc, hoverText }) => {
+const FlipCard: React.FC<FlipCardProps> = ({ title, desc, hoverText, icon }) => {
     const [isFlipped, setIsFlipped] = useState(false);
 
     const handleFlip = () => {
@@ -21,7 +22,7 @@ const FlipCard: React.FC<FlipCardProps> = ({ title, desc, hoverText }) => {
                 <div className="absolute inset-0 h-full w-full [backface-visibility:hidden]">
                     <Card className="h-full border-0 shadow-none bg-white dark:bg-slate-950 flex flex-col items-center justify-center text-center p-6">
                         <div className="mb-6 bg-blue-50 dark:bg-blue-900/30 w-24 h-24 rounded-full flex items-center justify-center mx-auto p-4">
-                            <img src="/images/semakmur/maskot_sima/sima-senang.png" alt="Mascot" className="w-full h-full object-contain" />
+                            <img src={icon || "/images/semakmur/maskot_sima/sima-senang.png"} alt="Mascot" className="w-full h-full object-contain" />
                         </div>
                         <h3 className="text-xl font-bold text-slate-900 dark:text-slate-100">
                             {title}

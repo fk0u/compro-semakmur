@@ -536,6 +536,7 @@ const resources = {
                 cta: "Kembali ke Beranda",
             },
             faq: {
+                badge: "FAQ",
                 title: "Pertanyaan yang Sering Diajukan",
                 subtitle: "Pertanyaan umum seputar bergabung dan ekspor bersama Semakmur.",
                 items: [
@@ -561,6 +562,32 @@ const resources = {
                 title: "Artikel Terbaru",
                 subtitle: "Wawasan dan berita seputar perdagangan global dan ekspor.",
                 cta: "Lihat Semua Artikel",
+            },
+            terms_page: {
+                title: "Syarat & Ketentuan",
+                intro: "Selamat datang di Semakmur. Harap baca syarat dan ketentuan ini dengan saksama sebelum menggunakan layanan kami.",
+                sections: [
+                    { title: "1. Pendahuluan", content: "Dengan mengakses atau menggunakan situs web Semakmur, Anda setuju untuk terikat oleh syarat dan ketentuan ini. Jika Anda tidak setuju dengan bagian mana pun dari syarat ini, Anda tidak diperkenankan menggunakan layanan kami." },
+                    { title: "2. Layanan Kami", content: "Semakmur menyediakan platform marketplace B2B yang menghubungkan UMKM Indonesia dengan pembeli global. Kami menyediakan layanan pendampingan ekspor, logistik, dan akses pasar." },
+                    { title: "3. Akun Pengguna", content: "Untuk mengakses fitur tertentu, Anda mungkin perlu mendaftar akun. Anda bertanggung jawab untuk menjaga kerahasiaan informasi akun Anda dan untuk semua aktivitas yang terjadi di bawah akun Anda." },
+                    { title: "4. Konten Pengguna", content: "Anda mempertahankan hak atas konten yang Anda unggah ke platform kami (seperti katalog produk). Namun, Anda memberikan kami lisensi untuk menggunakan, menyimpan, dan menampilkan konten tersebut sehubungan dengan layanan kami." },
+                    { title: "5. Batasan Tanggung Jawab", content: "Semakmur tidak bertanggung jawab atas kerugian tidak langsung, insidental, khusus, atau konsekuensial yang timbul dari penggunaan layanan kami." },
+                    { title: "6. Perubahan Syarat", content: "Kami berhak untuk memodifikasi syarat dan ketentuan ini kapan saja. Perubahan akan berlaku segera setelah diposting di situs web ini." },
+                    { title: "7. Kontak", content: "Jika Anda memiliki pertanyaan tentang syarat dan ketentuan ini, silakan hubungi kami di semakmurindonesia@gmail.com." },
+                ],
+            },
+            privacy_page: {
+                title: "Kebijakan Privasi",
+                intro: "Di Semakmur, kami sangat menghargai privasi Anda. Kebijakan Privasi ini menjelaskan bagaimana kami mengumpulkan, menggunakan, dan melindungi informasi pribadi Anda.",
+                sections: [
+                    { title: "1. Informasi yang Kami Kumpulkan", content: "Kami mengumpulkan informasi yang Anda berikan secara langsung kepada kami, seperti saat Anda membuat akun, mengisi formulir, atau berkomunikasi dengan kami. Informasi ini dapat mencakup nama, alamat email, nomor telepon, dan detail usaha Anda." },
+                    { title: "2. Penggunaan Informasi", content: "Kami menggunakan informasi yang kami kumpulkan untuk menyediakan, memelihara, dan meningkatkan layanan kami; memproses transaksi; menanggapi permintaan Anda; dan mengirimkan informasi pemasaran (dengan persetujuan Anda)." },
+                    { title: "3. Berbagi Informasi", content: "Kami tidak menjual informasi pribadi Anda kepada pihak ketiga. Kami dapat membagikan informasi Anda dengan penyedia layanan pihak ketiga yang membantu kami dalam operasional bisnis kami, dengan kewajiban kerahasiaan yang ketat." },
+                    { title: "4. Keamanan Data", content: "Kami mengambil langkah-langkah keamanan yang wajar untuk melindungi informasi Anda dari akses, penggunaan, atau pengungkapan yang tidak sah." },
+                    { title: "5. Hak Anda", content: "Anda memiliki hak untuk mengakses, mengoreksi, atau menghapus informasi pribadi Anda. Anda juga dapat memilih untuk tidak menerima komunikasi pemasaran dari kami kapan saja." },
+                    { title: "6. Perubahan Kebijakan", content: "Kami dapat memperbarui Kebijakan Privasi ini dari waktu ke waktu. Kami akan memberi tahu Anda tentang perubahan apa pun dengan memposting kebijakan baru di halaman ini." },
+                    { title: "7. Kontak", content: "Jika Anda memiliki pertanyaan tentang Kebijakan Privasi ini, silakan hubungi kami di semakmurindonesia@gmail.com." },
+                ],
             },
         },
     },

@@ -41,8 +41,8 @@ const Footer: React.FC = () => {
                         <ul className="space-y-4 text-sm text-slate-400">
                             <li><a href="/#about" className="hover:text-white transition-colors">{t("footer.about_us")}</a></li>
                             <li><a href="/#contact" className="hover:text-white transition-colors">{t("footer.contact_us")}</a></li>
-                            <li><a href="#" className="hover:text-white transition-colors">{t("footer.terms")}</a></li>
-                            <li><a href="#" className="hover:text-white transition-colors">{t("footer.privacy")}</a></li>
+                            <li><Link href="/syarat-ketentuan" className="hover:text-white transition-colors">{t("footer.terms")}</Link></li>
+                            <li><Link href="/kebijakan-privasi" className="hover:text-white transition-colors">{t("footer.privacy")}</Link></li>
                             <li><a href="#" className="hover:text-white transition-colors">{t("footer.partnership")}</a></li>
                         </ul>
                     </div>

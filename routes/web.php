@@ -16,6 +16,8 @@ Route::get('/api/articles/search', [App\Http\Controllers\ArticleController::clas
 
 Route::get('/layanan', fn () => Inertia::render('Services'))->name('services');
 Route::get('/faq', fn () => Inertia::render('Faq'))->name('faq');
+Route::get('/syarat-ketentuan', fn () => Inertia::render('Terms'))->name('terms');
+Route::get('/kebijakan-privasi', fn () => Inertia::render('Privacy'))->name('privacy');
 Route::post('/contact', [App\Http\Controllers\Web\ContactController::class, 'store'])->name('contact.store');
 
 
