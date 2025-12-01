@@ -7,6 +7,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import ArticleCard from "@/components/ArticleCard";
 import ArticleCardSkeleton from "@/components/ArticleCardSkeleton";
+import SectionBadge from "@/components/SectionBadge";
 import "../i18n";
 
 interface Article {
@@ -19,7 +20,7 @@ interface Article {
     date: string;
     author?: string;
     category: string;
-    source: "semakmur" | "dppgpei";
+    source: "semakmur";
     reading_time: number;
 }
 
@@ -33,7 +34,7 @@ interface Pagination {
 }
 
 interface Filters {
-    source: string;
+    // source: string; // Removed as we only have one source
     category?: string;
     search?: string;
     date_from?: string;
@@ -65,7 +66,7 @@ const Articles: React.FC<ArticlesProps> = ({
 
     const [searchQuery, setSearchQuery] = useState(filters.search || "");
     const [selectedCategory, setSelectedCategory] = useState(filters.category || "all");
-    const [selectedSource, setSelectedSource] = useState(filters.source || "all");
+    // const [selectedSource, setSelectedSource] = useState(filters.source || "all");
     const [selectedSort, setSelectedSort] = useState(sortBy || "newest");
     const [isLoading, setIsLoading] = useState(false);
     const [isScrolled, setIsScrolled] = useState(false);
@@ -102,12 +103,55 @@ const Articles: React.FC<ArticlesProps> = ({
         return () => clearTimeout(timer);
     }, [searchQuery]);
 
+    // Smooth scrolling for anchor links
+    useEffect(() => {
+        const handleAnchorClick = (e: MouseEvent) => {
+            const target = e.target as HTMLElement;
+            const anchor = target.closest('a');
+
+            if (anchor) {
+                const href = anchor.getAttribute('href');
+                // Check if it's a hash link or a link to the current page with a hash
+                if (href && (href.startsWith('#') || (href.startsWith('/') && href.includes('#')))) {
+                    // If it's a link to another page, let default behavior happen
+                    if (href.startsWith('/') && !href.startsWith('/#') && window.location.pathname !== '/') {
+                        return;
+                    }
+
+                    const hashIndex = href.indexOf('#');
+                    const id = href.substring(hashIndex + 1);
+                    const element = document.getElementById(id);
+
+                    if (element) {
+                        e.preventDefault();
+                        const offset = 80; // Navbar height
+                        const bodyRect = document.body.getBoundingClientRect().top;
+                        const elementRect = element.getBoundingClientRect().top;
+                        const elementPosition = elementRect - bodyRect;
+                        const offsetPosition = elementPosition - offset;
+
+                        window.scrollTo({
+                            top: offsetPosition,
+                            behavior: 'smooth'
+                        });
+
+                        // Update URL hash without jumping
+                        window.history.pushState(null, '', `#${id}`);
+                    }
+                }
+            }
+        };
+
+        document.addEventListener('click', handleAnchorClick);
+        return () => document.removeEventListener('click', handleAnchorClick);
+    }, []);
+
     const applyFilters = (newFilters: Partial<Filters> = {}) => {
         setIsLoading(true);
         router.get(
             "/articles",
             {
-                source: selectedSource,
+                // source: selectedSource,
                 category: selectedCategory !== "all" ? selectedCategory : undefined,
                 search: searchQuery,
                 sort: selectedSort,
@@ -124,7 +168,7 @@ const Articles: React.FC<ArticlesProps> = ({
     const clearFilters = () => {
         setSearchQuery("");
         setSelectedCategory("all");
-        setSelectedSource("all");
+        // setSelectedSource("all");
         setSelectedSort("newest");
         setIsLoading(true);
         router.get("/articles", {}, {
@@ -138,7 +182,7 @@ const Articles: React.FC<ArticlesProps> = ({
             "/articles",
             {
                 page,
-                source: selectedSource,
+                // source: selectedSource,
                 category: selectedCategory !== "all" ? selectedCategory : undefined,
                 search: searchQuery,
                 sort: selectedSort,
@@ -153,7 +197,7 @@ const Articles: React.FC<ArticlesProps> = ({
         );
     };
 
-    const hasActiveFilters = selectedCategory !== "all" || selectedSource !== "all" || searchQuery;
+    const hasActiveFilters = selectedCategory !== "all" || searchQuery;
 
     return (
         <div className="min-h-screen bg-slate-50 dark:bg-slate-900 transition-colors duration-300 font-sans">
@@ -164,13 +208,13 @@ const Articles: React.FC<ArticlesProps> = ({
             <main className="pt-0">
                 {/* Hero Section */}
                 <section className="relative py-24 lg:py-32 overflow-hidden">
-                    <div className="absolute inset-0 bg-gradient-to-br from-blue-600 via-blue-700 to-indigo-800 dark:from-slate-900 dark:via-blue-900 dark:to-slate-900" />
+                    <div className="absolute inset-0 bg-gradient-to-br from-[#2383F4] via-[#2383F4] to-[#42D0A3] dark:from-slate-900 dark:via-blue-900 dark:to-slate-900" />
                     <div className="absolute inset-0 bg-[url('/images/pattern-grid.svg')] opacity-10" />
 
                     {/* Abstract Shapes */}
                     <div className="absolute top-0 left-0 w-full h-full overflow-hidden pointer-events-none">
                         <div className="absolute -top-24 -left-24 w-96 h-96 bg-blue-400/20 rounded-full blur-3xl animate-pulse" />
-                        <div className="absolute top-1/2 right-0 w-64 h-64 bg-indigo-400/20 rounded-full blur-3xl animate-pulse delay-1000" />
+                        <div className="absolute top-1/2 right-0 w-64 h-64 bg-[#42D0A3]/20 rounded-full blur-3xl animate-pulse delay-1000" />
                     </div>
 
                     <div className="container mx-auto px-4 md:px-6 relative z-10">
@@ -180,13 +224,9 @@ const Articles: React.FC<ArticlesProps> = ({
                             transition={{ duration: 0.8 }}
                             className="text-center max-w-4xl mx-auto space-y-8"
                         >
-                            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-white text-sm font-bold tracking-wide uppercase shadow-lg">
-                                <span className="relative flex h-2 w-2">
-                                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-400 opacity-75"></span>
-                                    <span className="relative inline-flex rounded-full h-2 w-2 bg-blue-500"></span>
-                                </span>
+                            <SectionBadge className="bg-white/10 backdrop-blur-md border border-white/20 shadow-lg">
                                 {t("articles.badge")}
-                            </div>
+                            </SectionBadge>
 
                             <h1 className="text-5xl md:text-6xl lg:text-7xl font-extrabold text-white tracking-tight leading-tight">
                                 {t("articles.title")}
@@ -199,7 +239,7 @@ const Articles: React.FC<ArticlesProps> = ({
                             {/* Search Bar */}
                             <div className="max-w-2xl mx-auto pt-8">
                                 <div className="relative group">
-                                    <div className="absolute -inset-1 bg-gradient-to-r from-blue-400 to-indigo-400 rounded-2xl blur opacity-25 group-hover:opacity-50 transition duration-1000 group-hover:duration-200" />
+                                    <div className="absolute -inset-1 bg-gradient-to-r from-[#2383F4] to-[#42D0A3] rounded-2xl blur opacity-25 group-hover:opacity-50 transition duration-1000 group-hover:duration-200" />
                                     <div className="relative">
                                         <Search className="absolute left-5 top-1/2 -translate-y-1/2 w-6 h-6 text-slate-400 group-focus-within:text-blue-500 transition-colors" />
                                         <input
@@ -207,8 +247,8 @@ const Articles: React.FC<ArticlesProps> = ({
                                             value={searchQuery}
                                             onChange={(e) => setSearchQuery(e.target.value)}
                                             placeholder={t("articles.search_placeholder")}
-                                            className="w-full pl-14 pr-12 py-5 rounded-2xl bg-white/95 backdrop-blur-xl border-0 shadow-2xl text-lg placeholder-gray-500 focus:ring-4 focus:ring-blue-500/20 transition-all"
-                                            style={{ color: '#000000' }}
+                                            className="w-full pl-14 pr-12 py-5 rounded-2xl bg-white/95 dark:bg-slate-900/95 backdrop-blur-xl border-0 shadow-2xl text-lg placeholder-gray-500 focus:ring-4 focus:ring-blue-500/20 transition-all"
+                                            style={{ color: theme === 'dark' ? '#ffffff' : '#000000' }}
                                         />
                                         {searchQuery && (
                                             <button
@@ -247,7 +287,7 @@ const Articles: React.FC<ArticlesProps> = ({
                                                 applyFilters({ category: e.target.value !== "all" ? e.target.value : undefined });
                                             }}
                                             className="w-full pl-10 pr-8 py-2.5 rounded-xl bg-white dark:bg-slate-900/50 border border-gray-200 dark:border-slate-700 focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all appearance-none cursor-pointer hover:bg-gray-50 dark:hover:bg-slate-800"
-                                            style={{ color: '#000000' }}
+                                            style={{ color: theme === 'dark' ? '#ffffff' : '#000000' }}
                                         >
                                             <option value="all">{t("articles.filters.all_categories")}</option>
                                             {categories.map((cat) => (
@@ -258,23 +298,7 @@ const Articles: React.FC<ArticlesProps> = ({
                                         </select>
                                     </div>
 
-                                    {/* Source Filter */}
-                                    <div className="relative min-w-[180px] flex-1 lg:flex-none">
-                                        <SlidersHorizontal className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
-                                        <select
-                                            value={selectedSource}
-                                            onChange={(e) => {
-                                                setSelectedSource(e.target.value);
-                                                applyFilters({ source: e.target.value });
-                                            }}
-                                            className="w-full pl-10 pr-8 py-2.5 rounded-xl bg-white dark:bg-slate-900/50 border border-gray-200 dark:border-slate-700 focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all appearance-none cursor-pointer hover:bg-gray-50 dark:hover:bg-slate-800"
-                                            style={{ color: '#000000' }}
-                                        >
-                                            <option value="all">{t("articles.filters.all_sources")}</option>
-                                            <option value="semakmur">Semakmur</option>
-                                            <option value="dppgpei">DPPGPEI</option>
-                                        </select>
-                                    </div>
+
 
                                     {/* Sort */}
                                     <div className="relative min-w-[180px] flex-1 lg:flex-none">
@@ -285,7 +309,7 @@ const Articles: React.FC<ArticlesProps> = ({
                                                 applyFilters({ sort: e.target.value } as any);
                                             }}
                                             className="w-full px-4 py-2.5 rounded-xl bg-white dark:bg-slate-900/50 border border-gray-200 dark:border-slate-700 focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all appearance-none cursor-pointer hover:bg-gray-50 dark:hover:bg-slate-800"
-                                            style={{ color: '#000000' }}
+                                            style={{ color: theme === 'dark' ? '#ffffff' : '#000000' }}
                                         >
                                             <option value="newest">{t("articles.sort.newest")}</option>
                                             <option value="oldest">{t("articles.sort.oldest")}</option>

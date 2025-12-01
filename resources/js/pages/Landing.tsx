@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { Head, useForm, usePage, Link } from "@inertiajs/react";
-import { Button, Card, Accordion, AccordionPanel, AccordionTitle, AccordionContent } from "flowbite-react";
+import { Button, Card } from "flowbite-react";
 import { motion, AnimatePresence, useInView, animate } from "framer-motion";
 import type { Variants } from "framer-motion";
 import { useTranslation } from "react-i18next";
@@ -11,8 +11,11 @@ import VideoCard from "@/components/VideoCard";
 import ImageWithSkeleton from "@/components/ImageWithSkeleton";
 import YouTubeModal from "@/components/YouTubeModal";
 import RocketAnimation from "@/components/RocketAnimation";
-import ChatWidget from "@/Components/ChatWidget";
+import ChatWidget from "@/components/ChatWidget";
 import ArticleCard from "@/components/ArticleCard";
+import SectionBadge from "@/components/SectionBadge";
+import FlipCard from "@/components/FlipCard";
+import FAQSection from "@/components/FAQSection";
 import "./../i18n";
 
 declare var route: any;
@@ -76,6 +79,45 @@ const Landing: React.FC = () => {
   const { props } = usePage();
   const { flash, articles } = props as any;
 
+  // Smooth scrolling for anchor links
+  useEffect(() => {
+    const handleAnchorClick = (e: MouseEvent) => {
+      const target = e.target as HTMLElement;
+      const anchor = target.closest('a');
+
+      if (anchor) {
+        const href = anchor.getAttribute('href');
+        if (href && (href.startsWith('#') || (href.startsWith('/') && href.includes('#')))) {
+          if (href.startsWith('/') && !href.startsWith('/#') && window.location.pathname !== '/') {
+            return;
+          }
+
+          const hashIndex = href.indexOf('#');
+          const id = href.substring(hashIndex + 1);
+          const element = document.getElementById(id);
+
+          if (element) {
+            e.preventDefault();
+            const offset = 80;
+            const bodyRect = document.body.getBoundingClientRect().top;
+            const elementRect = element.getBoundingClientRect().top;
+            const elementPosition = elementRect - bodyRect;
+            const offsetPosition = elementPosition - offset;
+
+            window.scrollTo({
+              top: offsetPosition,
+              behavior: 'smooth'
+            });
+            window.history.pushState(null, '', `#${id}`);
+          }
+        }
+      }
+    };
+
+    document.addEventListener('click', handleAnchorClick);
+    return () => document.removeEventListener('click', handleAnchorClick);
+  }, []);
+
   // Contact Form
   const { data, setData, post, processing, errors, reset, wasSuccessful } = useForm({
     name: "",
@@ -105,7 +147,7 @@ const Landing: React.FC = () => {
       <Navbar theme={theme} toggleTheme={toggleTheme} />
 
       {/* HERO SECTION */}
-      <section className="relative overflow-hidden bg-gradient-to-b from-slate-50 via-white to-slate-100 dark:from-slate-950 dark:via-slate-900 dark:to-slate-950 pt-12 pb-20 lg:pt-24 lg:pb-40">
+      <section className="relative overflow-hidden bg-gradient-to-b from-slate-50 via-white to-slate-100 dark:from-slate-950 dark:via-slate-900 dark:to-slate-950 pt-32 pb-20 lg:pt-40 lg:pb-40">
         {/* ... (Hero content unchanged) ... */}
         <div className="absolute top-0 left-0 w-full h-full overflow-hidden z-0 pointer-events-none">
           <div className="absolute top-[-10%] right-[-5%] w-[300px] md:w-[500px] h-[300px] md:h-[500px] bg-blue-500/10 rounded-full blur-3xl mix-blend-multiply dark:mix-blend-screen" />
@@ -122,13 +164,12 @@ const Landing: React.FC = () => {
           >
 
 
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-blue-600 dark:bg-blue-900/30 border-2 border-blue-700 dark:border-blue-700 text-white dark:text-blue-200 text-xs font-extrabold tracking-wide uppercase shadow-sm mx-auto lg:mx-0">
-              <span className="w-2 h-2 rounded-full bg-white dark:bg-blue-400 animate-pulse" />
+            <SectionBadge className="mx-auto lg:mx-0">
               {t("hero.badge")}
-            </div>
+            </SectionBadge>
 
             <h1 className="text-3xl md:text-5xl lg:text-6xl font-extrabold text-slate-900 dark:text-slate-50 leading-[1.15] tracking-tight">
-              <span className="bg-clip-text text-transparent bg-gradient-to-r from-slate-900 via-blue-600 to-slate-900 dark:from-white dark:via-blue-400 dark:to-white animate-gradient-x bg-[length:200%_auto]">
+              <span className="bg-clip-text text-transparent bg-gradient-to-r from-slate-900 via-[#2383F4] to-[#42D0A3] dark:from-white dark:via-[#2383F4] dark:to-[#42D0A3] animate-gradient-x bg-[length:200%_auto]">
                 {t("hero.title")}
               </span>
             </h1>
@@ -140,7 +181,7 @@ const Landing: React.FC = () => {
             <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
               <Button
                 size="xl"
-                className="rounded-full bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 shadow-none border-0 transition-all hover:scale-105 px-8 w-full sm:w-auto"
+                className="rounded-full bg-gradient-to-br from-[#2383F4] to-[#42D0A3] shadow-lg shadow-[#2383F4]/30 border-0 transition-all hover:scale-105 px-8 w-full sm:w-auto"
                 href="#contact"
               >
                 {t("hero.cta_primary")}
@@ -165,7 +206,7 @@ const Landing: React.FC = () => {
                     <path d="M325.3 234.3L104.6 13l280.8 161.2-60.1 60.1zM47 0C34 6.8 25.3 19.2 25.3 35.3v441.3c0 16.1 8.7 28.5 21.7 35.3l256.6-256L47 0zm425.2 225.6l-58.9-34.1-65.7 64.5 65.7 64.5 60.1-34.1c18-14.3 18-46.5-1.2-60.8zM104.6 499l280.8-161.2-60.1-60.1L104.6 499z" />
                   </svg>
                   <div className="text-left leading-none">
-                    <div className="text-[10px] uppercase opacity-80 font-medium">Get it on</div>
+                    <div className="text-[10px] uppercase opacity-80 font-medium">{t("hero.get_it_on")}</div>
                     <div className="text-sm font-bold">Google Play</div>
                   </div>
                 </button>
@@ -174,7 +215,7 @@ const Landing: React.FC = () => {
                     <path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z" />
                   </svg>
                   <div className="text-left leading-none">
-                    <div className="text-[10px] uppercase opacity-80 font-medium">Download on the</div>
+                    <div className="text-[10px] uppercase opacity-80 font-medium">{t("hero.download_on")}</div>
                     <div className="text-sm font-bold">App Store</div>
                   </div>
                 </button>
@@ -194,7 +235,7 @@ const Landing: React.FC = () => {
                 <ImageWithSkeleton
                   src="/images/semakmur/content_image/gambar-3.jpg"
                   alt="Semakmur Expo 1"
-                  className="relative z-20 w-[85%] rounded-[2rem] shadow-2xl border-4 border-white dark:border-slate-800 object-cover aspect-[4/3]"
+                  className="relative z-20 w-[85%] mx-auto lg:mx-0 rounded-[2rem] shadow-2xl border-4 border-white dark:border-slate-800 object-cover aspect-[4/3]"
                 />
               </div>
             </div>
@@ -249,9 +290,9 @@ const Landing: React.FC = () => {
             <div className="space-y-8 relative">
 
 
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-600 dark:bg-blue-900/30 border-2 border-blue-700 dark:border-blue-700 text-white dark:text-blue-200 text-xs font-bold tracking-wide uppercase">
+              <SectionBadge>
                 {t("about.badge")}
-              </div>
+              </SectionBadge>
               <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-slate-900 dark:text-slate-50 leading-tight">
                 {t("about.title")}
               </h2>
@@ -267,8 +308,8 @@ const Landing: React.FC = () => {
                   </p>
                 </div>
                 {/* Decorative Icon */}
-                <div className="absolute -bottom-4 -right-4 text-9xl opacity-5 text-blue-500">
-                  🎯
+                <div className="absolute -bottom-4 -right-4 opacity-10">
+                  <img src="/images/semakmur/maskot_sima/pose-berbangga.png" alt="Mascot" className="w-32 h-32 object-contain" />
                 </div>
               </div>
             </div>
@@ -276,19 +317,23 @@ const Landing: React.FC = () => {
             <div className="grid gap-6">
               <div className="grid sm:grid-cols-2 gap-5">
                 {[
-                  { title: t("about.card_1_title"), desc: t("about.card_1_desc"), icon: "🌍" },
-                  { title: t("about.card_2_title"), desc: t("about.card_2_desc"), icon: "⚖️" },
+                  { title: t("about.card_1_title"), desc: t("about.card_1_desc"), icon: "/images/semakmur/maskot_sima/pose-superman.png" },
+                  { title: t("about.card_2_title"), desc: t("about.card_2_desc"), icon: "/images/semakmur/maskot_sima/pose-sipSayaCatat.png" },
                 ].map((val, i) => (
                   <Card key={i} className="border-0 shadow-none dark:shadow-none bg-white dark:bg-slate-900 hover:-translate-y-1 transition-transform duration-300">
-                    <div className="text-4xl mb-3">{val.icon}</div>
+                    <div className="mb-3">
+                      <img src={val.icon} alt="Mascot" className="w-12 h-12 object-contain" />
+                    </div>
                     <h4 className="font-bold text-lg text-slate-900 dark:text-slate-100">{val.title}</h4>
                     <p className="text-sm text-slate-600 dark:text-slate-400">{val.desc}</p>
                   </Card>
                 ))}
               </div>
-              <Card className="border-0 shadow-none dark:shadow-none bg-gradient-to-br from-blue-600 to-blue-700 text-white overflow-hidden relative">
+              <Card className="border-0 shadow-none dark:shadow-none bg-gradient-to-br from-[#2383F4] to-[#42D0A3] text-white overflow-hidden relative">
                 <div className="flex items-center gap-6 relative z-10">
-                  <div className="text-5xl">🚀</div>
+                  <div className="">
+                    <img src="/images/semakmur/maskot_sima/pose-jempolMantap.png" alt="Mascot" className="w-16 h-16 object-contain" />
+                  </div>
                   <div>
                     <h4 className="font-bold text-xl mb-1">{t("about.card_3_title")}</h4>
                     <p className="text-blue-100 text-sm leading-relaxed">{t("about.card_3_desc")}</p>
@@ -313,9 +358,9 @@ const Landing: React.FC = () => {
               transition={{ duration: 0.6 }}
             >
               <div className="inline-block mb-4">
-                <span className="text-sm font-semibold text-blue-600 dark:text-blue-400 tracking-wide uppercase">
+                <SectionBadge>
                   {t("packages.badge")}
-                </span>
+                </SectionBadge>
               </div>
               <h2 className="text-4xl md:text-5xl font-bold text-slate-900 dark:text-slate-50 mb-6 leading-tight">
                 {t("packages.title")}
@@ -345,8 +390,8 @@ const Landing: React.FC = () => {
                       {t("packages.starter.subtitle")}
                     </p>
                   </div>
-                  <div className="w-12 h-12 rounded-xl bg-blue-100 dark:bg-blue-900/30 flex items-center justify-center text-2xl flex-shrink-0">
-                    🌱
+                  <div className="w-16 h-16 rounded-xl bg-blue-100 dark:bg-blue-900/30 flex items-center justify-center flex-shrink-0 p-2">
+                    <img src="/images/semakmur/maskot_sima/pose-checkthisout.png" alt="Mascot" className="w-full h-full object-contain" />
                   </div>
                 </div>
 
@@ -379,7 +424,7 @@ const Landing: React.FC = () => {
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: 0.1 }}
             >
-              <div className="relative h-full bg-gradient-to-br from-blue-600 to-blue-700 dark:from-blue-700 dark:to-blue-800 rounded-2xl p-8 lg:p-10 text-white overflow-hidden flex flex-col">
+              <div className="relative h-full bg-gradient-to-br from-[#2383F4] to-[#42D0A3] dark:from-[#2383F4] dark:to-[#42D0A3] rounded-2xl p-8 lg:p-10 text-white overflow-hidden flex flex-col">
                 {/* Subtle Pattern */}
                 <div className="absolute inset-0 opacity-10" style={{ backgroundImage: 'radial-gradient(circle at 2px 2px, white 1px, transparent 0)', backgroundSize: '32px 32px' }}></div>
 
@@ -387,7 +432,7 @@ const Landing: React.FC = () => {
                   <div className="flex items-start justify-between mb-8">
                     <div className="flex-1">
                       <div className="inline-block px-3 py-1 bg-white/20 backdrop-blur-sm rounded-full text-xs font-semibold mb-4">
-                        RECOMMENDED
+                        {t("packages.recommended")}
                       </div>
                       <h3 className="text-3xl lg:text-4xl font-bold mb-2">
                         {t("packages.professional.title")}
@@ -396,8 +441,8 @@ const Landing: React.FC = () => {
                         {t("packages.professional.desc")}
                       </p>
                     </div>
-                    <div className="w-14 h-14 rounded-xl bg-white/20 backdrop-blur-sm flex items-center justify-center text-3xl flex-shrink-0 ml-4">
-                      💼
+                    <div className="w-20 h-20 rounded-xl bg-white/20 backdrop-blur-sm flex items-center justify-center flex-shrink-0 ml-4 p-2">
+                      <img src="/images/semakmur/maskot_sima/pose-habisbelanja.png" alt="Mascot" className="w-full h-full object-contain" />
                     </div>
                   </div>
 
@@ -416,7 +461,7 @@ const Landing: React.FC = () => {
                 <div className="relative pt-6 border-t border-white/20 mt-auto">
                   <div className="flex items-end justify-between">
                     <div>
-                      <p className="text-sm text-blue-100 mb-1">Starting from</p>
+                      <p className="text-sm text-blue-100 mb-1">{t("packages.starting_from")}</p>
                       <p className="text-3xl font-bold">{t("packages.premium_package")}</p>
                     </div>
                     <Button
@@ -442,8 +487,8 @@ const Landing: React.FC = () => {
                 <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
                   <div>
                     <div className="flex items-center gap-4 mb-6">
-                      <div className="w-14 h-14 rounded-xl bg-gradient-to-br from-indigo-500 to-indigo-600 flex items-center justify-center text-3xl">
-                        🚀
+                      <div className="w-20 h-20 rounded-xl bg-gradient-to-br from-[#2383F4] to-[#42D0A3] flex items-center justify-center p-2">
+                        <img src="/images/semakmur/maskot_sima/pose-berbangga.png" alt="Mascot" className="w-full h-full object-contain" />
                       </div>
                       <div>
                         <h3 className="text-2xl lg:text-3xl font-bold text-slate-900 dark:text-slate-100">
@@ -458,7 +503,7 @@ const Landing: React.FC = () => {
                       {t("packages.enterprise.desc")}
                     </p>
                     <Button
-                      className="bg-gradient-to-r from-indigo-600 to-indigo-700 hover:from-indigo-700 hover:to-indigo-800 text-white border-0 rounded-xl"
+                      className="bg-gradient-to-br from-[#2383F4] to-[#42D0A3] hover:shadow-lg hover:shadow-[#2383F4]/30 text-white border-0 rounded-xl"
                       size="lg"
                     >
                       {t("packages.enterprise.cta")}
@@ -486,9 +531,9 @@ const Landing: React.FC = () => {
       <section className="bg-white dark:bg-slate-950 py-24 lg:py-32 overflow-hidden">
         <div className="container mx-auto px-4 md:px-6">
           <div className="text-center max-w-3xl mx-auto space-y-6 mb-16">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-600 dark:bg-blue-900/30 border-2 border-blue-700 dark:border-blue-700 text-white dark:text-blue-200 text-xs font-bold tracking-wide uppercase">
+            <SectionBadge>
               {t("youtube.badge")}
-            </div>
+            </SectionBadge>
             <h2 className="text-3xl md:text-5xl font-bold text-slate-900 dark:text-slate-50 leading-tight">
               {t("youtube.title")}
             </h2>
@@ -538,7 +583,7 @@ const Landing: React.FC = () => {
 
           <div className="mt-12 text-center">
             <a
-              className="inline-flex items-center justify-center rounded-full px-8 py-4 text-xl font-medium text-white bg-blue-600 hover:bg-blue-700 shadow-none transition-all transform hover:-translate-y-1"
+              className="inline-flex items-center justify-center rounded-full px-8 py-4 text-xl font-medium text-white bg-gradient-to-br from-[#2383F4] to-[#42D0A3] shadow-lg shadow-[#2383F4]/30 transition-all transform hover:-translate-y-1"
               href="https://www.youtube.com/@SEMAKMUR_ID"
               target="_blank"
               rel="noreferrer"
@@ -555,7 +600,7 @@ const Landing: React.FC = () => {
         {/* Background Elements */}
         <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-[0.02] dark:opacity-[0.03]"></div>
         <div className="absolute top-1/4 left-0 w-72 h-72 bg-blue-500/5 rounded-full blur-3xl"></div>
-        <div className="absolute bottom-1/4 right-0 w-72 h-72 bg-indigo-500/5 rounded-full blur-3xl"></div>
+        <div className="absolute bottom-1/4 right-0 w-72 h-72 bg-[#42D0A3]/5 rounded-full blur-3xl"></div>
 
         <div className="container mx-auto px-4 md:px-6 relative z-10">
           {/* Header */}
@@ -566,14 +611,13 @@ const Landing: React.FC = () => {
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
           >
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-blue-600 to-indigo-600 text-white text-xs font-bold tracking-wide uppercase shadow-lg shadow-blue-500/30">
-              <span className="w-2 h-2 rounded-full bg-white animate-pulse"></span>
+            <SectionBadge>
               {t("how_it_works.badge")}
-            </div>
+            </SectionBadge>
             <h2 className="text-4xl md:text-5xl lg:text-6xl font-extrabold text-slate-900 dark:text-slate-50 leading-tight">
               {t("how_it_works.title")}
             </h2>
-            <p className="text-lg text-slate-600 dark:text-slate-400 max-w-2xl mx-auto">
+            <p className="text-lg text-slate-600 dark:text-slate-400 leading-relaxed">
               {t("how_it_works.subtitle")}
             </p>
           </motion.div>
@@ -610,9 +654,9 @@ const Landing: React.FC = () => {
               />
               <defs>
                 <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="0%">
-                  <stop offset="0%" stopColor="#3b82f6" />
-                  <stop offset="50%" stopColor="#6366f1" />
-                  <stop offset="100%" stopColor="#3b82f6" />
+                  <stop offset="0%" stopColor="#2383F4" />
+                  <stop offset="50%" stopColor="#42D0A3" />
+                  <stop offset="100%" stopColor="#2383F4" />
                 </linearGradient>
               </defs>
             </svg>
@@ -629,16 +673,16 @@ const Landing: React.FC = () => {
                   transition={{ duration: 0.5, delay: index * 0.15 }}
                 >
                   {/* Card */}
-                  <div className="relative h-full bg-white dark:bg-slate-950 rounded-3xl border-2 border-slate-200 dark:border-slate-800 p-8 hover:border-blue-500 dark:hover:border-blue-500 transition-all duration-500 hover:shadow-2xl hover:shadow-blue-500/20 hover:-translate-y-2">
+                  <div className="relative h-full bg-white dark:bg-slate-950 rounded-3xl border-2 border-slate-200 dark:border-slate-800 p-6 hover:border-blue-500 dark:hover:border-blue-500 transition-all duration-500 hover:shadow-2xl hover:shadow-blue-500/20 hover:-translate-y-2">
                     {/* Gradient Overlay */}
-                    <div className="absolute inset-0 bg-gradient-to-br from-blue-500/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 rounded-3xl"></div>
+                    <div className="absolute inset-0 bg-gradient-to-br from-[#2383F4]/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 rounded-3xl"></div>
 
                     {/* Content */}
                     <div className="relative space-y-6 flex flex-col items-center text-center">
                       {/* Number Badge */}
                       <div className="relative">
                         <motion.div
-                          className="w-20 h-20 rounded-2xl bg-gradient-to-br from-blue-600 to-indigo-600 text-white flex items-center justify-center text-3xl font-bold shadow-lg shadow-blue-500/30"
+                          className="w-20 h-20 rounded-2xl bg-gradient-to-br from-[#2383F4] to-[#42D0A3] text-white flex items-center justify-center text-3xl font-bold shadow-lg shadow-[#2383F4]/30"
                           whileHover={{ scale: 1.1, rotate: 5 }}
                           transition={{ type: "spring", stiffness: 300 }}
                         >
@@ -665,20 +709,6 @@ const Landing: React.FC = () => {
                         {item.desc}
                       </p>
 
-                      {/* Decorative Arrow (except last item) */}
-                      {index < 3 && (
-                        <motion.div
-                          className="hidden lg:block absolute -right-12 top-8 text-blue-500/30"
-                          initial={{ x: -10, opacity: 0 }}
-                          whileInView={{ x: 0, opacity: 1 }}
-                          viewport={{ once: true }}
-                          transition={{ duration: 0.5, delay: index * 0.15 + 0.8 }}
-                        >
-                          <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M13 7l5 5m0 0l-5 5m5-5H6" />
-                          </svg>
-                        </motion.div>
-                      )}
                     </div>
                   </div>
 
@@ -689,7 +719,7 @@ const Landing: React.FC = () => {
                     transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
                   />
                   <motion.div
-                    className="absolute -bottom-2 -left-2 w-3 h-3 bg-indigo-500 rounded-full opacity-0 group-hover:opacity-100"
+                    className="absolute -bottom-2 -left-2 w-3 h-3 bg-[#42D0A3] rounded-full opacity-0 group-hover:opacity-100"
                     animate={{ y: [0, 10, 0] }}
                     transition={{ duration: 2.5, repeat: Infinity, ease: "easeInOut" }}
                   />
@@ -706,15 +736,15 @@ const Landing: React.FC = () => {
               transition={{ duration: 0.6, delay: 0.8 }}
             >
               <p className="text-slate-600 dark:text-slate-400 mb-6">
-                Ready to get started? Let's make it happen!
+                {t("how_it_works.cta_text")}
               </p>
               <Button
                 size="xl"
-                className="rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white border-0 shadow-lg shadow-blue-500/30 hover:shadow-xl hover:shadow-blue-500/40 transition-all duration-300 px-8"
+                className="rounded-xl bg-gradient-to-br from-[#2383F4] to-[#42D0A3] text-white border-0 shadow-lg shadow-[#2383F4]/30 hover:shadow-xl hover:shadow-[#2383F4]/40 transition-all duration-300 px-8"
                 href="#contact"
               >
                 <span className="flex items-center gap-2">
-                  Get Started Now
+                  {t("how_it_works.cta_button")}
                   <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M13 7l5 5m0 0l-5 5m5-5H6" />
                   </svg>
@@ -729,9 +759,9 @@ const Landing: React.FC = () => {
       <section className="bg-white dark:bg-slate-950 py-24 lg:py-32 relative overflow-hidden">
         <div className="container mx-auto px-4 md:px-6 relative z-10">
           <div className="text-center max-w-3xl mx-auto space-y-6 mb-20">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-600 dark:bg-blue-900/30 border-2 border-blue-700 dark:border-blue-700 text-white dark:text-blue-200 text-xs font-bold tracking-wide uppercase">
+            <SectionBadge>
               {t("process.badge")}
-            </div>
+            </SectionBadge>
             <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-slate-900 dark:text-slate-50">
               {t("process.title")}
             </h2>
@@ -760,7 +790,7 @@ const Landing: React.FC = () => {
                   </div>
 
                   <div className="relative z-10 flex-shrink-0">
-                    <div className="w-16 h-16 rounded-full bg-blue-600 text-white flex items-center justify-center text-2xl font-bold shadow-none border-4 border-white dark:border-slate-900">
+                    <div className="w-16 h-16 rounded-full bg-gradient-to-br from-[#2383F4] to-[#42D0A3] text-white flex items-center justify-center text-2xl font-bold shadow-lg shadow-[#2383F4]/30 border-4 border-white dark:border-slate-900">
                       {idx + 1}
                     </div>
                   </div>
@@ -791,81 +821,38 @@ const Landing: React.FC = () => {
           </div>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
-            {(t("why_choose.items", { returnObjects: true }) as any[]).map((item, index) => (
-              <div key={index} className="group h-72 [perspective:1000px]">
-                <div className="relative h-full w-full transition-all duration-700 [transform-style:preserve-3d] group-hover:[transform:rotateY(180deg)]">
-                  {/* Front Face */}
-                  <div className="absolute inset-0 h-full w-full [backface-visibility:hidden]">
-                    <Card className="h-full border-0 shadow-none bg-white dark:bg-slate-950 flex flex-col items-center justify-center text-center p-6">
-                      <div className="text-6xl mb-6 bg-blue-50 dark:bg-blue-900/30 w-24 h-24 rounded-full flex items-center justify-center mx-auto">
-                        {item.icon}
-                      </div>
-                      <h3 className="text-xl font-bold text-slate-900 dark:text-slate-100">
-                        {item.title}
-                      </h3>
-                      <p className="text-sm text-slate-500 dark:text-slate-400 mt-4">
-                        Hover for details
-                      </p>
-                    </Card>
-                  </div>
-
-                  {/* Back Face */}
-                  <div className="absolute inset-0 h-full w-full [backface-visibility:hidden] [transform:rotateY(180deg)]">
-                    <Card className="h-full border-0 shadow-none bg-blue-600 text-white flex flex-col items-center justify-center text-center p-6">
-                      <h3 className="text-xl font-bold mb-4">
-                        {item.title}
-                      </h3>
-                      <p className="text-sm leading-relaxed text-blue-50">
-                        {item.desc}
-                      </p>
-                    </Card>
-                  </div>
-                </div>
-              </div>
-            ))}
+            {(t("why_choose.items", { returnObjects: true }) as any[]).map((item, index) => {
+              const icons = [
+                "/images/semakmur/maskot_sima/pose-superman.png",
+                "/images/semakmur/maskot_sima/pose-jempolMantap.png",
+                "/images/semakmur/maskot_sima/sima-senang.png",
+                "/images/semakmur/maskot_sima/pose-sipSayaCatat.png"
+              ];
+              return (
+                <FlipCard
+                  key={index}
+                  title={item.title}
+                  desc={item.desc}
+                  hoverText={t("why_choose.hover_details")}
+                  icon={icons[index]}
+                />
+              );
+            })}
           </div>
         </div>
       </section>
 
       {/* FAQ SECTION */}
-      <section id="faq" className="bg-white dark:bg-slate-950 py-24 lg:py-32">
-        <div className="container mx-auto px-4 md:px-6">
-          <div className="text-center max-w-3xl mx-auto space-y-6 mb-16">
-            <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-slate-900 dark:text-slate-50">
-              {t("faq.title")}
-            </h2>
-            <p className="text-lg text-slate-600 dark:text-slate-300">
-              {t("faq.subtitle")}
-            </p>
-          </div>
-
-          <div className="max-w-3xl mx-auto">
-            <Accordion collapseAll className="border-none">
-              {(t("faq.items", { returnObjects: true }) as any[]).map((item, index) => (
-                <AccordionPanel key={index}>
-                  <AccordionTitle className="text-lg font-medium text-slate-900 dark:text-slate-100 hover:bg-slate-50 dark:hover:bg-slate-900 focus:ring-0">
-                    {item.q}
-                  </AccordionTitle>
-                  <AccordionContent className="bg-slate-50 dark:bg-slate-900 text-slate-600 dark:text-slate-400">
-                    <p className="mb-2">
-                      {item.a}
-                    </p>
-                  </AccordionContent>
-                </AccordionPanel>
-              ))}
-            </Accordion>
-          </div>
-        </div>
-      </section>
+      <FAQSection />
 
       {/* CONTACT SECTION */}
       <section id="contact" className="bg-slate-50 dark:bg-slate-900 py-24 lg:py-32 relative">
         <div className="container mx-auto px-4 md:px-6">
           <div className="grid lg:grid-cols-2 gap-16">
             <div className="space-y-8">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-600 dark:bg-blue-900/30 border-2 border-blue-700 dark:border-blue-700 text-white dark:text-blue-200 text-xs font-bold tracking-wide uppercase">
+              <SectionBadge>
                 {t("contact.badge")}
-              </div>
+              </SectionBadge>
               <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-slate-900 dark:text-slate-50">
                 {t("contact.title")}
               </h2>
@@ -957,7 +944,7 @@ const Landing: React.FC = () => {
                 <Button
                   type="submit"
                   size="xl"
-                  className="w-full rounded-xl bg-blue-600 hover:bg-blue-700 shadow-none"
+                  className="w-full rounded-xl bg-gradient-to-br from-[#2383F4] to-[#42D0A3] hover:shadow-lg hover:shadow-[#2383F4]/30 shadow-none border-0"
                   disabled={processing}
                 >
                   {t("contact.form.submit")}
@@ -972,7 +959,7 @@ const Landing: React.FC = () => {
       <section className="py-24 lg:py-32 relative overflow-hidden">
         <div className="absolute inset-0 bg-slate-50 dark:bg-slate-950"></div>
         <div className="container mx-auto px-4 md:px-6 relative z-10">
-          <div className="relative rounded-[3rem] overflow-hidden bg-blue-600 dark:bg-blue-900 shadow-none">
+          <div className="relative rounded-[3rem] overflow-hidden bg-gradient-to-br from-[#2383F4] to-[#42D0A3] shadow-none">
             <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-10"></div>
             <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-white/10 rounded-full blur-3xl -mr-20 -mt-20 pointer-events-none"></div>
             <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-black/10 rounded-full blur-3xl -ml-20 -mb-20 pointer-events-none"></div>
@@ -1016,7 +1003,7 @@ const Landing: React.FC = () => {
       {/* LATEST ARTICLES SECTION */}
       <section className="bg-slate-50 dark:bg-slate-900 py-24 lg:py-32 relative">
         <div className="container mx-auto px-4 md:px-6">
-          <div className="flex flex-col md:flex-row justify-between items-end gap-6 mb-12">
+          <div className="flex flex-col md:flex-row justify-between items-start md:items-end gap-6 mb-12 text-left">
             <div className="space-y-4 max-w-2xl">
               <h2 className="text-3xl md:text-4xl font-bold text-slate-900 dark:text-slate-50">
                 {t("latest_articles.title")}

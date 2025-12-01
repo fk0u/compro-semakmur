@@ -13,6 +13,7 @@ const resources = {
                 articles: "Articles",
                 login: "Login",
                 theme_mode: "Appearance Mode",
+                open_semakmur: "Open Semakmur",
             },
             hero: {
                 badge: "Leading Export Marketplace in Indonesia",
@@ -21,6 +22,8 @@ const resources = {
                 cta_primary: "Start Exporting",
                 cta_secondary: "Learn More",
                 app_available: "Available on",
+                get_it_on: "Get it on",
+                download_on: "Download on the",
             },
             stats: {
                 founded: "GPEI Year Founded",
@@ -73,6 +76,8 @@ const resources = {
                 free: "Free",
                 premium_package: "Premium Package",
                 full_features: "FULL FEATURES",
+                recommended: "RECOMMENDED",
+                starting_from: "Starting from",
             },
             youtube: {
                 badge: "Video Gallery",
@@ -90,6 +95,8 @@ const resources = {
                     { title: "Get Mentored", desc: "GPEI experts will help prepare export documents and strategy." },
                     { title: "Sell Globally", desc: "Start selling to international buyers and grow your business." },
                 ],
+                cta_text: "Ready to get started? Let's make it happen!",
+                cta_button: "Get Started Now",
             },
             process: {
                 badge: "Mentoring Process",
@@ -128,6 +135,7 @@ const resources = {
                         icon: "🤝",
                     },
                 ],
+                hover_details: "Hover for details",
             },
             newsletter: {
                 action: "Join Our Newsletter",
@@ -173,6 +181,18 @@ const resources = {
                 },
                 rights: "© 2025 Semakmur. All rights reserved.",
                 powered_by: "Powered by PT. Semakmur Trading",
+                services: "Services",
+                features: "Platform Features",
+                packages: "Export Packages",
+                how_to_join: "How to Join",
+                process: "Mentoring Process",
+                faq: "FAQ",
+                company: "Company",
+                about_us: "About Us",
+                contact_us: "Contact Us",
+                terms: "Terms & Conditions",
+                privacy: "Privacy Policy",
+                partnership: "Partnership",
             },
             fab: {
                 messages: ["Free Consultation", "Contact Us", "Ready to Help", "Need Help?", "Any Questions?", "Chat Now!"],
@@ -181,6 +201,12 @@ const resources = {
                 cta_sima: "Ask SIMA (AI)",
                 team: "Semakmur Team",
                 status: "Online • Ready to help",
+                error_api: "Sorry, I cannot process your request at this moment.",
+                error_generic: "Sorry, an error occurred. Please try again or contact us via WhatsApp.",
+                choose_method: "Choose your preferred support method:",
+                chat_ai: "Automated Chat with AI",
+                contact_team: "Contact our team directly",
+                placeholder: "Type a message...",
             },
             error: {
                 title: {
@@ -267,6 +293,7 @@ const resources = {
                 articles: "Artikel",
                 login: "Masuk",
                 theme_mode: "Mode Tampilan",
+                open_semakmur: "Buka Semakmur",
             },
             hero: {
                 badge: "Marketplace Ekspor Terdepan di Indonesia",
@@ -275,6 +302,8 @@ const resources = {
                 cta_primary: "Mulai Ekspor",
                 cta_secondary: "Pelajari Lebih Lanjut",
                 app_available: "Aplikasi Tersedia di",
+                get_it_on: "Temukan di",
+                download_on: "Download di",
             },
             stats: {
                 founded: "Tahun Berdirinya GPEI",
@@ -327,6 +356,8 @@ const resources = {
                 free: "Gratis",
                 premium_package: "Paket Premium",
                 full_features: "FITUR LENGKAP",
+                recommended: "DIREKOMENDASIKAN",
+                starting_from: "Mulai dari",
             },
             youtube: {
                 badge: "Galeri Video",
@@ -344,6 +375,8 @@ const resources = {
                     { title: "Dapatkan Pendampingan", desc: "Tim ahli GPEI akan membantu Anda mempersiapkan dokumen ekspor, sertifikasi, dan strategi pemasaran internasional." },
                     { title: "Jual ke Pasar Global", desc: "Mulai menjual produk Indonesia ke pembeli internasional dan kembangkan bisnis ekspor Anda bersama kami." },
                 ],
+                cta_text: "Siap untuk memulai? Mari kita wujudkan!",
+                cta_button: "Mulai Sekarang",
             },
             process: {
                 badge: "Proses Pendampingan",
@@ -382,6 +415,7 @@ const resources = {
                         icon: "🤝",
                     },
                 ],
+                hover_details: "Arahkan kursor untuk detail",
             },
             newsletter: {
                 action: "Bergabung dengan Kami",
@@ -459,6 +493,18 @@ const resources = {
                 },
                 rights: "© 2025 Semakmur. All rights reserved.",
                 powered_by: "Powered by PT. Semakmur Trading",
+                services: "Layanan",
+                features: "Fitur Platform",
+                packages: "Paket Ekspor",
+                how_to_join: "Cara Bergabung",
+                process: "Proses Pendampingan",
+                faq: "FAQ",
+                company: "Perusahaan",
+                about_us: "Tentang Kami",
+                contact_us: "Hubungi Kami",
+                terms: "Syarat & Ketentuan",
+                privacy: "Kebijakan Privasi",
+                partnership: "Kemitraan",
             },
             fab: {
                 messages: ["Konsultasi Gratis", "Hubungi Kami", "Siap Membantu", "Butuh Bantuan?", "Ada Pertanyaan?", "Chat Sekarang!"],
@@ -467,6 +513,12 @@ const resources = {
                 cta_sima: "Tanya SIMA (AI)",
                 team: "Tim Semakmur",
                 status: "Online • Siap membantu",
+                error_api: "Maaf, saya tidak dapat memproses permintaan Anda saat ini.",
+                error_generic: "Maaf, terjadi kesalahan. Silakan coba lagi atau hubungi kami via WhatsApp.",
+                choose_method: "Pilih metode bantuan yang Anda inginkan:",
+                chat_ai: "Chat otomatis dengan AI",
+                contact_team: "Hubungi tim kami langsung",
+                placeholder: "Ketik pesan...",
             },
             error: {
                 title: {
@@ -482,6 +534,7 @@ const resources = {
                 cta: "Kembali ke Beranda",
             },
             faq: {
+                badge: "FAQ",
                 title: "Pertanyaan yang Sering Diajukan",
                 subtitle: "Pertanyaan umum seputar bergabung dan ekspor bersama Semakmur.",
                 items: [
@@ -507,6 +560,32 @@ const resources = {
                 title: "Artikel Terbaru",
                 subtitle: "Wawasan dan berita seputar perdagangan global dan ekspor.",
                 cta: "Lihat Semua Artikel",
+            },
+            terms_page: {
+                title: "Syarat & Ketentuan",
+                intro: "Selamat datang di Semakmur. Harap baca syarat dan ketentuan ini dengan saksama sebelum menggunakan layanan kami.",
+                sections: [
+                    { title: "1. Pendahuluan", content: "Dengan mengakses atau menggunakan situs web Semakmur, Anda setuju untuk terikat oleh syarat dan ketentuan ini. Jika Anda tidak setuju dengan bagian mana pun dari syarat ini, Anda tidak diperkenankan menggunakan layanan kami." },
+                    { title: "2. Layanan Kami", content: "Semakmur menyediakan platform marketplace B2B yang menghubungkan UMKM Indonesia dengan pembeli global. Kami menyediakan layanan pendampingan ekspor, logistik, dan akses pasar." },
+                    { title: "3. Akun Pengguna", content: "Untuk mengakses fitur tertentu, Anda mungkin perlu mendaftar akun. Anda bertanggung jawab untuk menjaga kerahasiaan informasi akun Anda dan untuk semua aktivitas yang terjadi di bawah akun Anda." },
+                    { title: "4. Konten Pengguna", content: "Anda mempertahankan hak atas konten yang Anda unggah ke platform kami (seperti katalog produk). Namun, Anda memberikan kami lisensi untuk menggunakan, menyimpan, dan menampilkan konten tersebut sehubungan dengan layanan kami." },
+                    { title: "5. Batasan Tanggung Jawab", content: "Semakmur tidak bertanggung jawab atas kerugian tidak langsung, insidental, khusus, atau konsekuensial yang timbul dari penggunaan layanan kami." },
+                    { title: "6. Perubahan Syarat", content: "Kami berhak untuk memodifikasi syarat dan ketentuan ini kapan saja. Perubahan akan berlaku segera setelah diposting di situs web ini." },
+                    { title: "7. Kontak", content: "Jika Anda memiliki pertanyaan tentang syarat dan ketentuan ini, silakan hubungi kami di semakmurindonesia@gmail.com." },
+                ],
+            },
+            privacy_page: {
+                title: "Kebijakan Privasi",
+                intro: "Di Semakmur, kami sangat menghargai privasi Anda. Kebijakan Privasi ini menjelaskan bagaimana kami mengumpulkan, menggunakan, dan melindungi informasi pribadi Anda.",
+                sections: [
+                    { title: "1. Informasi yang Kami Kumpulkan", content: "Kami mengumpulkan informasi yang Anda berikan secara langsung kepada kami, seperti saat Anda membuat akun, mengisi formulir, atau berkomunikasi dengan kami. Informasi ini dapat mencakup nama, alamat email, nomor telepon, dan detail usaha Anda." },
+                    { title: "2. Penggunaan Informasi", content: "Kami menggunakan informasi yang kami kumpulkan untuk menyediakan, memelihara, dan meningkatkan layanan kami; memproses transaksi; menanggapi permintaan Anda; dan mengirimkan informasi pemasaran (dengan persetujuan Anda)." },
+                    { title: "3. Berbagi Informasi", content: "Kami tidak menjual informasi pribadi Anda kepada pihak ketiga. Kami dapat membagikan informasi Anda dengan penyedia layanan pihak ketiga yang membantu kami dalam operasional bisnis kami, dengan kewajiban kerahasiaan yang ketat." },
+                    { title: "4. Keamanan Data", content: "Kami mengambil langkah-langkah keamanan yang wajar untuk melindungi informasi Anda dari akses, penggunaan, atau pengungkapan yang tidak sah." },
+                    { title: "5. Hak Anda", content: "Anda memiliki hak untuk mengakses, mengoreksi, atau menghapus informasi pribadi Anda. Anda juga dapat memilih untuk tidak menerima komunikasi pemasaran dari kami kapan saja." },
+                    { title: "6. Perubahan Kebijakan", content: "Kami dapat memperbarui Kebijakan Privasi ini dari waktu ke waktu. Kami akan memberi tahu Anda tentang perubahan apa pun dengan memposting kebijakan baru di halaman ini." },
+                    { title: "7. Kontak", content: "Jika Anda memiliki pertanyaan tentang Kebijakan Privasi ini, silakan hubungi kami di semakmurindonesia@gmail.com." },
+                ],
             },
         },
     },

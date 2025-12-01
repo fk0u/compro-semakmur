@@ -13,7 +13,7 @@ interface ArticleCardProps {
         image: string;
         date: string;
         category: string;
-        source: "semakmur" | "dppgpei";
+        source: "semakmur";
         reading_time: number;
         author?: string;
     };

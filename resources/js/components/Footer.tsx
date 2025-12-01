@@ -24,31 +24,31 @@ const Footer: React.FC = () => {
 
                     {/* Layanan */}
                     <div>
-                        <h4 className="font-bold text-lg mb-6">Layanan</h4>
+                        <h4 className="font-bold text-lg mb-6">{t("footer.services")}</h4>
                         <ul className="space-y-4 text-sm text-slate-400">
-                            <li><a href="/#about" className="hover:text-white transition-colors">Fitur Platform</a></li>
-                            <li><a href="/#packages" className="hover:text-white transition-colors">Paket Ekspor</a></li>
-                            <li><a href="/#how-it-works" className="hover:text-white transition-colors">Cara Bergabung</a></li>
-                            <li><a href="/#process" className="hover:text-white transition-colors">Proses Pendampingan</a></li>
-                            <li><a href="/#faq" className="hover:text-white transition-colors">FAQ</a></li>
+                            <li><a href="/#about" className="hover:text-white transition-colors">{t("footer.features")}</a></li>
+                            <li><a href="/#packages" className="hover:text-white transition-colors">{t("footer.packages")}</a></li>
+                            <li><a href="/#how-it-works" className="hover:text-white transition-colors">{t("footer.how_to_join")}</a></li>
+                            <li><a href="/#process" className="hover:text-white transition-colors">{t("footer.process")}</a></li>
+                            <li><a href="/#faq" className="hover:text-white transition-colors">{t("footer.faq")}</a></li>
                             <li><Link href="/articles" className="hover:text-white transition-colors">{t("nav.articles")}</Link></li>
                         </ul>
                     </div>
 
                     {/* Perusahaan */}
                     <div>
-                        <h4 className="font-bold text-lg mb-6">Perusahaan</h4>
+                        <h4 className="font-bold text-lg mb-6">{t("footer.company")}</h4>
                         <ul className="space-y-4 text-sm text-slate-400">
-                            <li><a href="/#about" className="hover:text-white transition-colors">Tentang Kami</a></li>
-                            <li><a href="/#contact" className="hover:text-white transition-colors">Hubungi Kami</a></li>
-                            <li><a href="#" className="hover:text-white transition-colors">Syarat & Ketentuan</a></li>
-                            <li><a href="#" className="hover:text-white transition-colors">Kebijakan Privasi</a></li>
-                            <li><a href="#" className="hover:text-white transition-colors">Kemitraan</a></li>
+                            <li><a href="/#about" className="hover:text-white transition-colors">{t("footer.about_us")}</a></li>
+                            <li><a href="/#contact" className="hover:text-white transition-colors">{t("footer.contact_us")}</a></li>
+                            <li><Link href="/syarat-ketentuan" className="hover:text-white transition-colors">{t("footer.terms")}</Link></li>
+                            <li><Link href="/kebijakan-privasi" className="hover:text-white transition-colors">{t("footer.privacy")}</Link></li>
+                            <li><a href="#" className="hover:text-white transition-colors">{t("footer.partnership")}</a></li>
                         </ul>
                     </div>
 
                     <div>
-                        <h4 className="font-bold text-lg mb-6">Kontak</h4>
+                        <h4 className="font-bold text-lg mb-6">{t("footer.contact.title")}</h4>
                         <ul className="space-y-4 text-sm text-slate-400">
                             <li className="flex items-start gap-3">
                                 <MapPin className="w-5 h-5 mt-0.5 flex-shrink-0" />
