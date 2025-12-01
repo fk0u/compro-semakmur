@@ -48,7 +48,7 @@ const Footer: React.FC = () => {
                     </div>
 
                     <div>
-                        <h4 className="font-bold text-lg mb-6">{t("footer.contact")}</h4>
+                        <h4 className="font-bold text-lg mb-6">{t("footer.contact.title")}</h4>
                         <ul className="space-y-4 text-sm text-slate-400">
                             <li className="flex items-start gap-3">
                                 <MapPin className="w-5 h-5 mt-0.5 flex-shrink-0" />
