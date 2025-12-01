@@ -8,10 +8,16 @@ interface YouTubeModalProps {
 }
 
 const YouTubeModal: React.FC<YouTubeModalProps> = ({ isOpen, onClose, videoId }) => {
+    const ModalBody = (Modal as any).Body;
+
     return (
         <Modal show={isOpen} onClose={onClose} size="4xl" popup dismissible className="backdrop-blur-sm bg-black/50">
-            <Modal.Header className="bg-transparent border-0 absolute top-0 right-0 z-50 p-4" />
-            <Modal.Body className="p-0 bg-black rounded-lg overflow-hidden aspect-video">
+            <div className="bg-transparent border-0 absolute top-0 right-0 z-50 p-4" onClick={onClose}>
+                <button className="text-white hover:text-gray-300">
+                    <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
+            <ModalBody className="p-0 bg-black rounded-lg overflow-hidden aspect-video">
                 {isOpen && videoId && (
                     <iframe
                         className="w-full h-full"
@@ -22,7 +28,7 @@ const YouTubeModal: React.FC<YouTubeModalProps> = ({ isOpen, onClose, videoId })
                         allowFullScreen
                     ></iframe>
                 )}
-            </Modal.Body>
+            </ModalBody>
         </Modal>
     );
 };

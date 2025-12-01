@@ -193,7 +193,6 @@ const resources = {
                 terms: "Terms & Conditions",
                 privacy: "Privacy Policy",
                 partnership: "Partnership",
-                contact: "Contact",
             },
             fab: {
                 messages: ["Free Consultation", "Contact Us", "Ready to Help", "Need Help?", "Any Questions?", "Chat Now!"],
@@ -506,7 +505,6 @@ const resources = {
                 terms: "Syarat & Ketentuan",
                 privacy: "Kebijakan Privasi",
                 partnership: "Kemitraan",
-                contact: "Kontak",
             },
             fab: {
                 messages: ["Konsultasi Gratis", "Hubungi Kami", "Siap Membantu", "Butuh Bantuan?", "Ada Pertanyaan?", "Chat Sekarang!"],
